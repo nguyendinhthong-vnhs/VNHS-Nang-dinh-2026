@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hệ Thống Thi Trắc Nghiệm - Navigation Aids</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+        }
+
+        .option-card {
+            transition: all 0.2s ease;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+
+        .option-card:hover {
+            transform: translateY(-2px);
+            border-color: #3b82f6;
+            background-color: #eff6ff;
+        }
+
+        .option-card.selected {
+            border-color: #2563eb;
+            background-color: #dbeafe;
+            font-weight: 600;
+        }
+
+        .progress-bar {
+            transition: width 0.3s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-fade-in {
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <div id="app" class="max-w-3xl mx-auto">
+        <!-- Màn hình bắt đầu -->
+        <div id="start-screen" class="glass-card p-8 text-center animate-fade-in">
+            <h1 class="text-3xl font-bold text-gray-800 mb-4">Thi Trắc Nghiệm: Navigation Aids</h1>
+            <p class="text-gray-600 mb-2 text-lg">Chào mừng bạn đến với bài thi kiến thức về thiết bị dẫn đường hàng không.</p>
+            <p id="bank-info" class="text-sm text-blue-600 font-semibold mb-8">Đang kiểm tra bộ đề...</p>
+            <button id="start-btn" onclick="startQuiz()" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-8 rounded-full transition duration-300 transform hover:scale-105">
+                Bắt Đầu Ngay
+            </button>
+        </div>
+
+        <!-- Màn hình làm bài -->
+        <div id="quiz-screen" class="hidden">
+            <div class="glass-card p-6 mb-4 flex justify-between items-center">
+                <div>
+                    <span class="text-sm font-semibold text-blue-600 uppercase tracking-wider">Câu hỏi</span>
+                    <div class="text-2xl font-bold text-gray-800"><span id="current-question-num">1</span>/<span id="total-questions-num">0</span></div>
+                </div>
+                <div class="text-right">
+                    <span class="text-sm font-semibold text-gray-500 uppercase">Thời gian</span>
+                    <div id="timer" class="text-2xl font-mono font-bold text-red-500">20:00</div>
+                </div>
+            </div>
+
+            <div class="w-full bg-gray-200 rounded-full h-2.5 mb-6">
+                <div id="progress" class="bg-blue-600 h-2.5 rounded-full progress-bar" style="width: 0%"></div>
+            </div>
+
+            <div class="glass-card p-8 animate-fade-in">
+                <h2 id="question-text" class="text-xl font-semibold text-gray-800 mb-8 leading-relaxed">Đang tải...</h2>
+                <div id="options-container" class="space-y-4"></div>
+
+                <div class="mt-10 flex justify-between">
+                    <button id="prev-btn" onclick="prevQuestion()" class="px-6 py-2 border-2 border-gray-300 rounded-lg font-semibold text-gray-600 hover:bg-gray-100 disabled:opacity-50 disabled:cursor-not-allowed">
+                        Quay lại
+                    </button>
+                    <button id="next-btn" onclick="nextQuestion()" class="px-8 py-2 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-700 transition">
+                        Tiếp theo
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Màn hình kết quả -->
+        <div id="result-screen" class="hidden glass-card p-8 text-center animate-fade-in">
+            <h2 class="text-3xl font-bold text-gray-800 mb-2">Kết Quả Bài Thi</h2>
+            <div id="score-circle" class="my-8 relative inline-flex items-center justify-center">
+                <svg class="w-32 h-32" style="transform: rotate(-90deg);">
+                    <circle class="text-gray-200" stroke-width="8" stroke="currentColor" fill="transparent" r="58" cx="64" cy="64"/>
+                    <circle id="score-progress" class="text-green-500" stroke-width="8" stroke-dasharray="364.4" stroke-dashoffset="364.4" stroke-linecap="round" stroke="currentColor" fill="transparent" r="58" cx="64" cy="64" style="transition: stroke-dashoffset 1s ease-out;"/>
+                </svg>
+                <span id="score-text" class="absolute text-3xl font-bold text-gray-800">0/0</span>
+            </div>
+            <p id="feedback-text" class="text-lg text-gray-600 mb-8 font-medium"></p>
+            <div class="flex flex-col gap-4 sm:flex-row justify-center">
+                <button onclick="restartQuiz()" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-8 rounded-lg transition">
+                    Thi Lại
+                </button>
+                <button onclick="showReview()" class="bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold py-3 px-8 rounded-lg transition">
+                    Xem Đáp Án
+                </button>
+            </div>
+        </div>
+
+        <!-- Màn hình xem lại đáp án -->
+        <div id="review-screen" class="hidden space-y-6 pb-12 animate-fade-in">
+            <div class="flex items-center justify-between sticky top-0 bg-white/80 p-4 rounded-lg shadow-sm backdrop-blur-md z-10">
+                <h3 class="text-xl font-bold text-gray-800">Đáp án chi tiết</h3>
+                <button onclick="closeReview()" class="text-blue-600 font-semibold px-4 py-2 hover:bg-blue-50 rounded-lg transition">Quay lại kết quả</button>
+            </div>
+            <div id="review-list" class="space-y-4"></div>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * BỘ CÂU HỎI TỪ FILE CỦA BẠN
+         */
+        const myCustomQuestions = [
+            { "q": "In the ILS-approach, the OCA is referenced to:", "a": ["Aerodrome elevation.", "Mean sea level.", "Aeredrome reference point.", "Relevant runway threshold."], "c": 1 },
+            { "q": "The abbreviation PAPI stands for:", "a": ["Precision Approach Path Indicator.", "Precision Approach Path Index.", "Precision Approach Power Indicator.", "Precision Approach Power Index."], "c": 0 },
+            { "q": "In the \"PAPI\" system the pilot during an approach will see the two units nearest the runway as red and the two units farthest from the runway as white when:", "a": ["Only on the approach slope.", "On or close to the approach slope.", "Above the approach slope.", "Below the approach slope."], "c": 1 },
+            { "q": "The \"PAPI\" shall consist of:", "a": ["Two wing bars of 4 sharp transition multi-lamp or paired units equally spaced.", "Two wing bars of 6 sharp transition multi-lamp or paired units equally spaced.", "A wing bar of 2 sharp transition multi-lamp equally spaced.", "A wing bar of 4 sharp transition multi-lamp or paired units equally spaced."], "c": 3 },
+            { "q": "In the \"VASIS\", how many light units are in each wing bar?", "a": ["2.", "4.", "5.", "3."], "c": 3 },
+            { "q": "Track separation between aircraft using the same FIX shall be applied requiring the aircraft to fly:", "a": ["At least 45° separated at a distance of 15 miles or more from the FIX.", "At least 30° separated at a distance of 15 NM or more from the FIX.", "At least 30° separated at a distance of 15 miles or more from the FIX.", "At least 45° separated at a distance of 15 NM or more from the fix."], "c": 3 },
+            { "q": "Track separation between aircraft using the same NDB shall be applied requiring the aircraft to fly:", "a": ["At least 45° separated at a distance of 15 NM or more from the facility.", "At least 30° separated at a distance of 15 miles or more from the facility.", "At least 30° separated at a distance of 15 NM or more from the facility.", "At least 15° separated at a distance of 15 NM or more from the facility."], "c": 2 },
+            { "q": "The minimum sector altitude provides 300 metres obstacle clearance within how many miles radius from the navigation facility upon which the instrument approach procedure is predicated:", "a": ["15 NM (28 km).", "20 NM (37 km).", "30 NM (55 km).", "25 NM (46 km)."], "c": 3 },
+            { "q": "In Viet nam the following types of radio aids to air navigation are available:", "a": ["NDB, VOR, DME, ILS, LORAN.", "NDB, VOR, DME, ILS, OMEGA.", "NDB, VOR, DME, ILS.", "NDB, VOR, DME, ILS, OMEGA, LORAN."], "c": 2 },
+            { "q": "Hệ thống ILS gồm:", "a": ["Localizer(LLZ) chỉ khoảng cách, Glide Path(GP) chỉ hướng.", "Localizer(LLZ) chỉ hướng, Glide Path(GP) chỉ tầm.", "Localizer(LLZ) chỉ tầm, Glide Path(GP) chỉ hướng.", "Localizer(LLZ) chỉ tầm, Glide Path(GP) chỉ khoảng cách."], "c": 1 },
+            { "q": "Đài dẫn đường DVOR/DME là:", "a": ["DVOR chỉ hướng, DME chỉ tầm.", "DVOR chỉ hướng, DME chỉ khoảng cách.", "DVOR chỉ khoảng cách, DME chỉ hướng.", "DVOR chỉ khoảng cách, DME chỉ tầm."], "c": 1 },
+            { "q": "NDB tại K1 giúp máy bay:", "a": ["Xác định hướng tới điểm quy ước tiếp cận hạ cánh.", "Xác định hướng tới điểm tiếp cận hạ cánh.", "Xác định hướng tiếp cận hạ cánh.", "Cả 1, 2, 3."], "c": 0 }
+        ];
+
+        // Biến cấu hình
+        const QUESTIONS_PER_QUIZ = 20;
+
+        // Biến trạng thái
+        let currentQuiz = [];
+        let currentIndex = 0;
+        let userAnswers = {};
+        let timeLeft = 1200; 
+        let timerInterval;
+
+        const screens = {
+            start: document.getElementById('start-screen'),
+            quiz: document.getElementById('quiz-screen'),
+            result: document.getElementById('result-screen'),
+            review: document.getElementById('review-screen')
+        };
+
+        window.onload = () => {
+            const count = myCustomQuestions.length;
+            document.getElementById('bank-info').innerText = `Bộ đề hiện có: ${count} câu hỏi.`;
+            if (count === 0) {
+                document.getElementById('start-btn').disabled = true;
+                document.getElementById('bank-info').innerText = "Vui lòng nạp thêm câu hỏi!";
+            }
+        };
+
+        function showScreen(screenName) {
+            Object.values(screens).forEach(s => s.classList.add('hidden'));
+            screens[screenName].classList.remove('hidden');
+            window.scrollTo(0, 0);
+        }
+
+        function startQuiz() {
+            // Lấy tối đa số lượng câu hỏi hiện có nhưng không quá 20
+            const limit = Math.min(QUESTIONS_PER_QUIZ, myCustomQuestions.length);
+            currentQuiz = [...myCustomQuestions].sort(() => Math.random() - 0.5).slice(0, limit);
+            
+            currentIndex = 0;
+            userAnswers = {};
+            timeLeft = 1200;
+            
+            document.getElementById('total-questions-num').innerText = currentQuiz.length;
+            showScreen('quiz');
+            renderQuestion();
+            startTimer();
+        }
+
+        function renderQuestion() {
+            const q = currentQuiz[currentIndex];
+            document.getElementById('current-question-num').innerText = currentIndex + 1;
+            document.getElementById('question-text').innerText = q.q;
+            
+            const progress = ((currentIndex + 1) / currentQuiz.length) * 100;
+            document.getElementById('progress').style.width = `${progress}%`;
+
+            const container = document.getElementById('options-container');
+            container.innerHTML = '';
+
+            q.a.forEach((opt, idx) => {
+                const div = document.createElement('div');
+                div.className = `option-card p-4 rounded-xl border-2 text-gray-700 flex items-center space-x-3 ${userAnswers[currentIndex] === idx ? 'selected' : 'border-gray-100 bg-white'}`;
+                div.innerHTML = `
+                    <span class="w-8 h-8 flex items-center justify-center rounded-full bg-gray-100 font-bold text-sm shrink-0">${String.fromCharCode(65 + idx)}</span>
+                    <span class="text-sm md:text-base">${opt}</span>
+                `;
+                div.onclick = () => selectOption(idx);
+                container.appendChild(div);
+            });
+
+            document.getElementById('prev-btn').disabled = currentIndex === 0;
+            document.getElementById('next-btn').innerText = currentIndex === (currentQuiz.length - 1) ? 'Nộp bài' : 'Tiếp theo';
+        }
+
+        function selectOption(idx) {
+            userAnswers[currentIndex] = idx;
+            renderQuestion();
+        }
+
+        function nextQuestion() {
+            if (currentIndex < currentQuiz.length - 1) {
+                currentIndex++;
+                renderQuestion();
+            } else {
+                finishQuiz();
+            }
+        }
+
+        function prevQuestion() {
+            if (currentIndex > 0) {
+                currentIndex--;
+                renderQuestion();
+            }
+        }
+
+        function startTimer() {
+            clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                const mins = Math.floor(timeLeft / 60);
+                const secs = timeLeft % 60;
+                document.getElementById('timer').innerText = `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+                
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    finishQuiz();
+                }
+            }, 1000);
+        }
+
+        function finishQuiz() {
+            clearInterval(timerInterval);
+            let score = 0;
+            currentQuiz.forEach((q, idx) => {
+                if (userAnswers[idx] === q.c) score++;
+            });
+
+            // Cập nhật điểm số lên UI
+            document.getElementById('score-text').innerText = `${score}/${currentQuiz.length}`;
+            
+            // Tính toán vòng tròn tiến trình (Chu vi 2*pi*r = 2 * 3.14 * 58 ≈ 364.4)
+            const circumference = 364.4;
+            const offset = circumference - (score / currentQuiz.length) * circumference;
+            document.getElementById('score-progress').style.strokeDashoffset = offset;
+
+            // Nhận xét dựa trên tỷ lệ đúng
+            let feedback = "";
+            const ratio = score / currentQuiz.length;
+            if (ratio >= 0.9) feedback = "Tuyệt vời! Bạn nắm vững kiến thức Navigation Aids.";
+            else if (ratio >= 0.7) feedback = "Khá tốt! Bạn chỉ sai sót một vài câu.";
+            else if (ratio >= 0.5) feedback = "Đạt yêu cầu. Hãy xem lại các câu sai nhé.";
+            else feedback = "Bạn cần nghiên cứu kỹ hơn về các thiết bị dẫn đường.";
+            document.getElementById('feedback-text').innerText = feedback;
+
+            showScreen('result');
+        }
+
+        function restartQuiz() {
+            showScreen('start');
+        }
+
+        function showReview() {
+            showScreen('review');
+            const list = document.getElementById('review-list');
+            list.innerHTML = '';
+
+            currentQuiz.forEach((q, idx) => {
+                const userAns = userAnswers[idx];
+                const isCorrect = userAns === q.c;
+                
+                const card = document.createElement('div');
+                card.className = 'glass-card p-6 border-l-8 ' + (isCorrect ? 'border-green-500' : 'border-red-500');
+                card.innerHTML = `
+                    <p class="font-bold text-gray-800 mb-3">Câu ${idx + 1}: ${q.q}</p>
+                    <div class="space-y-1 text-sm">
+                        <p class="${isCorrect ? 'text-green-600' : 'text-red-600'}">
+                            <b>Lựa chọn của bạn:</b> ${userAns !== undefined ? q.a[userAns] : '<span class="italic text-gray-400">Không trả lời</span>'}
+                        </p>
+                        <p class="text-green-600 font-bold">
+                            <b>Đáp án chính xác:</b> ${q.a[q.c]}
+                        </p>
+                    </div>
+                `;
+                list.appendChild(card);
+            });
+        }
+
+        function closeReview() {
+            showScreen('result');
+        }
+    </script>
+</body>
+</html>
