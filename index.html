@@ -1,456 +1,2555 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hệ Thống Thi Trắc Nghiệm - 100 Câu Hỏi</title>
-    <style>
-        :root {
-            --primary: #0056b3;
-            --primary-hover: #004494;
-            --secondary: #f4f7f6;
-            --text-dark: #333;
-            --success: #28a745;
-            --warning: #ffc107;
-            --danger: #dc3545;
-            --border: #dee2e6;
-        }
-        * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-        body { margin: 0; background-color: var(--secondary); color: var(--text-dark); min-height: 100vh;}
-        
-        .container { max-width: 1000px; margin: 0 auto; padding: 20px; }
-        .card { background: white; border-radius: 10px; padding: 30px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); margin-bottom: 20px; }
-        
-        .hidden { display: none !important; }
-        .text-center { text-align: center; }
-        .flex-between { display: flex; justify-content: space-between; align-items: center; }
-        
-        button { background: var(--primary); color: white; border: none; padding: 12px 24px; border-radius: 6px; cursor: pointer; font-size: 16px; font-weight: 600; transition: 0.3s; }
-        button:hover { background: var(--primary-hover); transform: translateY(-1px); }
-        button.outline { background: transparent; color: var(--primary); border: 2px solid var(--primary); }
-        button.outline:hover { background: var(--primary); color: white; }
-        
-        .top-nav { background: var(--primary); color: white; padding: 15px 30px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 100; }
-        .top-nav h2 { margin: 0; font-size: 20px; }
-        
-        #login-screen { max-width: 450px; margin: 80px auto; }
-        #login-screen input { width: 100%; padding: 15px; margin: 20px 0; border: 2px solid var(--border); border-radius: 8px; font-size: 16px; }
-        
-        .quiz-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; margin-top: 20px; }
-        .quiz-card { background: white; padding: 25px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.04); text-align: center; border: 2px solid transparent; transition: 0.3s; }
-        .quiz-card:hover { border-color: var(--primary); transform: translateY(-5px); }
-        .quiz-card h3 { margin-top: 0; color: var(--primary); }
-        
-        .quiz-layout { display: grid; grid-template-columns: 3fr 1fr; gap: 20px; margin-top: 20px; }
-        @media(max-width: 800px) { .quiz-layout { grid-template-columns: 1fr; } }
-        
-        .question-box { font-size: 18px; margin-bottom: 20px; font-weight: 600; line-height: 1.5; }
-        .option-lbl { display: block; padding: 15px; margin-bottom: 10px; background: #f8f9fa; border: 2px solid var(--border); border-radius: 8px; cursor: pointer; transition: 0.2s; }
-        .option-lbl:hover { background: #e9ecef; }
-        .option-lbl.selected { border-color: var(--primary); background: #e7f1ff; }
-        
-        .palette-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-bottom: 20px; }
-        .palette-btn { padding: 10px 0; text-align: center; background: #e9ecef; border-radius: 6px; cursor: pointer; font-weight: bold; border: 2px solid transparent; font-size: 14px;}
-        .palette-btn.answered { background: var(--primary); color: white; }
-        .palette-btn.active { border-color: #333; background: #fff; color: #000; }
-        
-        .timer-box { font-size: 22px; font-weight: bold; color: var(--danger); background: #fff3f3; padding: 5px 15px; border-radius: 8px; border: 1px solid #ffcaca;}
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-        .review-item { text-align: left; padding: 15px; border-bottom: 1px solid #eee; }
-        .review-q { font-weight: bold; margin-bottom: 10px; }
-        .review-a { font-size: 14px; margin-left: 10px; }
-        .correct-text { color: var(--success); font-weight: bold; }
-        .wrong-text { color: var(--danger); font-weight: bold; }
-    </style>
+<title>NĂNG ĐỊNH TOWER 2026</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+:root{
+--blue:#0b5cab;
+--blue2:#1976d2;
+--orange:#ffb357;
+--white:#ffffff;
+--bg:#edf4fb;
+--dark:#101820;
+--success:#17b169;
+--danger:#e53935;
+}
+
+body{
+background:#edf4fb;
+height:100vh;
+overflow:hidden;
+color:#1e293b;
+}
+
+.hidden{
+display:none !important;
+}
+
+/* LOGIN */
+
+#loginScreen{
+position:fixed;
+inset:0;
+display:flex;
+justify-content:center;
+align-items:center;
+background:
+linear-gradient(rgba(0,0,0,0.35),rgba(0,0,0,0.35)),
+url('https://images.unsplash.com/photo-1517479149777-5f3b1511d5ad?q=80&w=1920&auto=format&fit=crop');
+background-size:cover;
+background-position:center;
+}
+
+.login-card{
+width:440px;
+background:rgba(255,255,255,0.96);
+padding:40px;
+border-radius:28px;
+box-shadow:0 20px 50px rgba(0,0,0,0.35);
+position:relative;
+animation:fadeIn 0.5s ease;
+}
+
+.logo-wrap{
+display:flex;
+justify-content:center;
+margin-bottom:18px;
+}
+
+.logo-wrap img{
+width:130px;
+height:130px;
+object-fit:contain;
+}
+
+.login-title{
+text-align:center;
+font-size:30px;
+font-weight:900;
+color:var(--blue);
+margin-bottom:10px;
+}
+
+.login-sub{
+text-align:center;
+font-size:13px;
+color:#555;
+line-height:1.6;
+margin-bottom:25px;
+font-weight:600;
+}
+
+.input{
+width:100%;
+height:56px;
+border:none;
+border-radius:16px;
+padding:0 18px;
+font-size:16px;
+background:#f1f5f9;
+margin-bottom:20px;
+outline:none;
+}
+
+.main-btn{
+width:100%;
+height:56px;
+border:none;
+border-radius:14px;
+background:linear-gradient(90deg,var(--blue),var(--blue2));
+color:white;
+font-size:18px;
+font-weight:700;
+cursor:pointer;
+transition:0.2s;
+}
+
+.main-btn:hover{
+transform:translateY(-2px);
+}
+
+.dev-gear{
+position:absolute;
+top:18px;
+right:18px;
+width:52px;
+height:52px;
+border:none;
+border-radius:12px;
+background:#eef4ff;
+cursor:pointer;
+font-size:24px;
+}
+
+/* EXAM */
+
+#examScreen{
+height:100vh;
+display:flex;
+flex-direction:column;
+background:var(--bg);
+}
+
+.topbar{
+height:88px;
+background:linear-gradient(90deg,var(--blue),var(--blue2));
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:0 25px;
+color:white;
+box-shadow:0 4px 15px rgba(0,0,0,0.15);
+}
+
+.brand{
+display:flex;
+align-items:center;
+gap:15px;
+}
+
+.brand img{
+width:65px;
+height:65px;
+background:white;
+border-radius:50%;
+padding:5px;
+object-fit:contain;
+}
+
+.brand h1{
+font-size:24px;
+}
+
+.brand p{
+font-size:12px;
+opacity:0.95;
+}
+
+.top-actions{
+display:flex;
+gap:12px;
+}
+
+.top-btn{
+height:46px;
+padding:0 20px;
+border:none;
+border-radius:8px;
+background:rgba(255,255,255,0.18);
+color:white;
+font-weight:700;
+cursor:pointer;
+}
+
+/* BODY */
+
+.exam-body{
+display:flex;
+flex:1;
+overflow:hidden;
+}
+
+/* SIDEBAR */
+
+.sidebar{
+width:340px;
+background:white;
+padding:20px;
+overflow:auto;
+border-right:1px solid #dbe5f0;
+}
+
+.student-card{
+background:linear-gradient(135deg,var(--blue),var(--blue2));
+border-radius:24px;
+padding:22px;
+color:white;
+}
+
+.student-name{
+font-size:22px;
+font-weight:700;
+}
+
+.timer{
+margin-top:20px;
+font-size:42px;
+font-weight:900;
+text-align:center;
+background:rgba(255,255,255,0.15);
+padding:14px;
+border-radius:18px;
+}
+
+.grid-title{
+margin-top:25px;
+margin-bottom:12px;
+font-weight:800;
+font-size:15px;
+}
+
+.question-grid{
+display:grid;
+grid-template-columns:repeat(5,1fr);
+gap:10px;
+}
+
+.qbtn{
+height:52px;
+border:none;
+border-radius:10px;
+background:#dbeafe;
+font-weight:700;
+cursor:pointer;
+transition:0.2s;
+font-size:15px;
+}
+
+.qbtn:hover{
+transform:scale(1.05);
+}
+
+.qbtn.current{
+border:4px solid var(--orange);
+}
+
+.qbtn.answered{
+background:var(--success);
+color:white;
+}
+
+/* MAIN */
+
+.main{
+flex:1;
+padding:35px;
+overflow:auto;
+background:
+linear-gradient(rgba(255,255,255,0.88),rgba(255,255,255,0.88)),
+url('https://images.unsplash.com/photo-1517479149777-5f3b1511d5ad?q=80&w=1920&auto=format&fit=crop');
+background-size:cover;
+background-position:center;
+}
+
+.question-card{
+background:white;
+padding:35px;
+border-radius:28px;
+box-shadow:0 10px 30px rgba(0,0,0,0.08);
+animation:fadeIn 0.25s ease;
+}
+
+.question-number{
+font-size:15px;
+font-weight:800;
+color:var(--blue);
+margin-bottom:10px;
+}
+
+.question-text{
+font-size:28px;
+line-height:1.5;
+font-weight:800;
+margin-bottom:30px;
+}
+
+.option{
+padding:20px;
+border-radius:16px;
+background:#f8fafc;
+border:2px solid #dbe5f0;
+margin-bottom:16px;
+cursor:pointer;
+transition:0.2s;
+font-size:18px;
+}
+
+.option:hover{
+transform:translateX(4px);
+}
+
+.option.selected{
+background:linear-gradient(90deg,var(--blue),var(--blue2));
+color:white;
+border:none;
+}
+
+.bottom-bar{
+display:flex;
+justify-content:space-between;
+margin-top:35px;
+flex-wrap:wrap;
+gap:10px;
+}
+
+.group{
+display:flex;
+gap:12px;
+}
+
+.action-btn{
+height:52px;
+padding:0 24px;
+border:none;
+border-radius:8px;
+font-weight:700;
+cursor:pointer;
+color:white;
+font-size:15px;
+}
+
+.blue{
+background:var(--blue);
+}
+
+.orange{
+background:var(--orange);
+}
+
+.red{
+background:var(--danger);
+}
+
+/* RESULT */
+
+#resultPage{
+position:fixed;
+inset:0;
+background:var(--bg);
+overflow:auto;
+padding:40px;
+display:none;
+z-index:500;
+}
+
+.result-card{
+background:white;
+padding:35px;
+border-radius:25px;
+margin-bottom:25px;
+}
+
+.score{
+font-size:50px;
+font-weight:900;
+color:var(--blue);
+}
+
+.review-item{
+margin-top:15px;
+padding:18px;
+border-radius:16px;
+background:white;
+border:1px solid #e2e8f0;
+}
+
+.correct{
+color:green;
+font-weight:700;
+}
+
+.wrong{
+color:red;
+font-weight:700;
+}
+
+/* DEV */
+
+#devScreen{
+position:fixed;
+inset:0;
+background:#edf4fb;
+padding:30px;
+overflow:auto;
+display:none;
+z-index:600;
+}
+
+.dev-panel{
+background:white;
+padding:30px;
+border-radius:24px;
+}
+
+textarea{
+width:100%;
+height:350px;
+border-radius:18px;
+padding:20px;
+border:2px solid #dbe5f0;
+font-size:15px;
+margin-top:20px;
+resize:none;
+}
+
+.dropzone{
+margin-top:20px;
+border:3px dashed var(--blue);
+padding:35px;
+border-radius:20px;
+text-align:center;
+font-weight:700;
+background:#eff6ff;
+}
+
+/* QUESTION EDITOR */
+
+.editor-list{
+margin-top:30px;
+}
+
+.editor-item{
+background:#f8fafc;
+border:1px solid #dbe5f0;
+padding:20px;
+border-radius:18px;
+margin-bottom:18px;
+}
+
+.editor-item h3{
+margin-bottom:10px;
+color:var(--blue);
+}
+
+.editor-item textarea{
+height:120px;
+margin-top:10px;
+}
+
+.small-btn{
+height:42px;
+padding:0 16px;
+border:none;
+border-radius:8px;
+cursor:pointer;
+font-weight:700;
+color:white;
+margin-top:12px;
+}
+
+.green{
+background:#17b169;
+}
+
+/* MODAL */
+
+#submitModal{
+position:fixed;
+inset:0;
+background:rgba(0,0,0,0.45);
+display:none;
+justify-content:center;
+align-items:center;
+z-index:1000;
+}
+
+.modal-card{
+background:white;
+padding:35px;
+border-radius:25px;
+width:350px;
+}
+
+.modal-card h2{
+margin-bottom:20px;
+}
+
+@keyframes fadeIn{
+from{
+opacity:0;
+transform:translateY(15px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+.dark{
+filter:invert(1) hue-rotate(180deg);
+}
+
+</style>
 </head>
+
 <body>
 
-    <div class="top-nav flex-between hidden" id="main-nav">
-        <h2 id="nav-title">Hệ Thống Trắc Nghiệm</h2>
-        <div style="display: flex; align-items: center; gap: 15px;">
-            <span id="user-greeting"></span>
-            <button class="outline" style="color: white; border-color: white; padding: 6px 12px; font-size: 14px;" onclick="goHome()">Trang chủ</button>
-        </div>
-    </div>
+<!-- LOGIN -->
 
-    <div class="container">
-        <div id="login-screen" class="card text-center">
-            <h2 style="color: var(--primary);">Hệ thống ôn thi Nang Dinh</h2>
-            <input type="text" id="username-input" placeholder="Nhập họ tên của bạn..." onkeypress="if(event.key==='Enter') login()">
-            <button style="width: 100%;" onclick="login()">Vào Thi</button>
-        </div>
+<div id="loginScreen">
 
-        <div id="dashboard-screen" class="hidden">
-            <div class="flex-between">
-                <h2>Danh sách đề thi (100 câu)</h2>
-                <button onclick="showHistory()" class="outline">Lịch sử thi</button>
-            </div>
-            <div class="quiz-grid" id="quiz-list"></div>
-        </div>
+<div class="login-card">
 
-        <div id="quiz-screen" class="hidden">
-            <div class="flex-between card" style="padding: 15px 25px;">
-                <h3 id="current-quiz-title" style="margin: 0;">Bộ đề</h3>
-                <div class="timer-box">⏳ <span id="timer">20:00</span></div>
-            </div>
+<button class="dev-gear" onclick="openDev()">⚙</button>
 
-            <div class="quiz-layout">
-                <div class="card">
-                    <div id="question-number" style="margin-bottom: 15px; font-weight: bold; color: #666;"></div>
-                    <div class="question-box" id="question-text"></div>
-                    <div id="options-container"></div>
-                    <div class="flex-between" style="margin-top: 25px; padding-top: 15px; border-top: 1px solid #eee;">
-                        <button onclick="prevQuestion()" id="btn-prev" class="outline">Quay lại</button>
-                        <button onclick="nextQuestion()" id="btn-next" class="outline">Tiếp theo</button>
-                    </div>
-                </div>
+<div class="logo-wrap">
+<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/Logo_VNH_South.png/512px-Logo_VNH_South.png">
+</div>
 
-                <div class="card">
-                    <h4 class="text-center" style="margin-top:0">Bảng câu hỏi</h4>
-                    <div class="palette-grid" id="question-palette"></div>
-                    <button style="width: 100%; background: var(--success);" onclick="confirmSubmit()">NỘP BÀI</button>
-                </div>
-            </div>
-        </div>
+<div class="login-title">NĂNG ĐỊNH TOWER 2026</div>
 
-        <div id="result-screen" class="hidden">
-            <div class="card text-center" style="max-width: 700px; margin: 20px auto;">
-                <h2>KẾT QUẢ BÀI THI</h2>
-                <div style="font-size: 60px; color: var(--primary); font-weight: bold; margin: 20px 0;" id="score-display">0/20</div>
-                <p id="feedback-text" style="font-size: 18px; font-weight: 500;"></p>
-                <div style="display: flex; gap: 10px; justify-content: center; margin-top: 20px;">
-                    <button onclick="goHome()">Làm đề khác</button>
-                    <button class="outline" onclick="toggleReview()">Xem chi tiết</button>
-                </div>
-                
-                <div id="review-section" class="hidden" style="margin-top: 30px; border-top: 2px solid #eee; padding-top: 20px;">
-                    <h3>Chi tiết đáp án:</h3>
-                    <div id="review-list"></div>
-                </div>
-            </div>
-        </div>
+<div class="login-sub">
+CÔNG TY TRỰC THĂNG MIỀN NAM<br>
+TRUNG TÂM CHỈ HUY ĐIỀU HÀNH BAY
+</div>
 
-        <div id="history-screen" class="hidden">
-            <div class="flex-between card">
-                <h2 style="margin:0">Lịch sử bài làm</h2>
-                <button onclick="goHome()" class="outline">Quay lại</button>
-            </div>
-            <div class="card" style="padding: 0; overflow: hidden;">
-                <table style="width:100%; border-collapse: collapse;">
-                    <thead style="background: #f8f9fa;">
-                        <tr>
-                            <th style="padding: 15px; text-align: left;">Ngày</th>
-                            <th style="padding: 15px; text-align: left;">Đề</th>
-                            <th style="padding: 15px; text-align: left;">Điểm</th>
-                        </tr>
-                    </thead>
-                    <tbody id="history-body"></tbody>
-                </table>
-            </div>
-        </div>
-    </div>
+<input class="input" id="studentName" placeholder="Nhập tên thí sinh">
 
-    <script>
-        // Dữ liệu 100 câu hỏi nạp từ file doc của bạn
-        const allQuestionsData = [
-            { question: "Except when a clearance is obtained from an ATC unit, a VFR flight cannot enter or leave a control zone when ceiling is less than:", options: ["A) 1 500 feet or visibility is less than 5 km", "B) 1 000 feet or visibility is less than 5 km", "C) 2 000 feet or visibility is less than 5 km", "D) 1 000 feet or visibility is less than 8 km"], correct: 0 },
-            { question: "The person who has final authority as to the disposition of an aircraft during flight time is:", options: ["A) The airliner operator", "B) The commander", "C) The ATC controller if the aircraft is flying in a controlled airspace", "D) The aircraft owner"], correct: 1 },
-            { question: "Which of the following flights has the greatest priority to land?", options: ["A) Emergency aircraft", "B) Military aircraft", "C) VIP (Head of state) aircraft", "D) Hospital aircraft carrying a very sick person needing immediate medical attention"], correct: 0 },
-            { question: "An aircraft flying above the sea between 4 500 feet MSL and 9 000 feet MSL outside controlled airspace under VFR, must remain on principle at least:", options: ["A) Clear of clouds and in sight of the surface; 8 km visibility.", "B) 2 000 feet horizontally, 1000 feet vertically from clouds; 5 km visibility.", "C) 1 500 m horizontally, 1000 feet vertically from clouds; 5 km visibility.", "D) 1500 m horizontally, 1000 feet vertically from clouds; 8 km visibility."], correct: 2 },
-            { question: "An aircraft intercepted by another aircraft, if equipped with SSR transponder shall, unless otherwise instructed by the appropriate ATS unit, select one of the following codes on mode \"A\":", options: ["A) 7 600", "B) 7 000", "C) 7 700", "D) 7 500"], correct: 2 },
-            { question: "Which action shall be taken by an aircraft in the traffic pattern of an aerodrome, experiencing radio failure to indicate difficulties which compel it to land without requiring immediate assistance?", options: ["A) Switching on and off three times the landing lights", "B) Switching on and off four times the landing lights", "C) Switching on and off four times the navigation lights", "D) The repeated switching on and off of the landing lights"], correct: 3 },
-            { question: "If radio contact with the intercepting aircraft is established but communication on a common language is not possible, which phrase should be pronounced by the intercepted aircraft to communicate that he is unable to comply with the instructions received?", options: ["A) UNABLE TO COMPLY", "B) NOT POSSIBLE", "C) CAN NOT", "D) CAN NOT COMPLY"], correct: 2 },
-            { question: "A flashing red light from control tower during an approach to land means:", options: ["A) The airport is unsafe, do not land", "B) The airport is temporarily closed, continue circling", "C) Give way to other aircraft in emergency", "D) Continue circling and wait for further instructions"], correct: 0 },
-            { question: "The runway edge lights shall be :", options: ["A) red", "B) white", "C) blue", "D) green"], correct: 1 },
-            { question: "The aerodrome category for rescue and fire fighting is based on:", options: ["A) The longest aeroplane maximum width only", "B) The over-all length of the longest aeroplane normally using the aerodrome and its maximum fuselage width.", "C) The over-all length of the longest aeroplane normally using the aerodrome and its maximum fuselage weight.", "D) The over-all length of the longest aeroplane."], correct: 1 },
-            { question: "The units responsible for promoting efficient organization of search and rescue service are:", options: ["A) Area control centre, flight information centre and rescue coordination centre.", "B) Rescue coordination centre and rescue sub-centres.", "C) Alerting centre and rescue coordination centre.", "D) Flight information centre and rescue coordination centre."], correct: 0 },
-            { question: "Just before arriving on the apron, taxiing inadvertently on the grass, a wheel falls into a hole, which seriously damages the aircraft and obliges the crew to delay the departure.", options: ["A) Since no physical injury has been noticed and the flight is over, actions to be taken are related only to insurance.", "B) This is an irregularity in the operation; the crew must inform the operator of the delay caused by necessary repair.", "C) This is an incident and the pilot-in-command must report it to the airport authority within the next 48 hours.", "D) This is an accident and the crew must follow the procedure relevant to this case."], correct: 3 },
-            { question: "The Alerting Service is provided by:", options: ["A) The ATS unit responsible for the aircraft at that moment.", "B) The ATC unit responsible for the aircraft at that moment, when it is provided with 121.5 MHz", "C) Only by ATC units.", "D) The Area Control Centres."], correct: 0 },
-            { question: "The phases related to an aircraft in emergency or believed in emergency are:", options: ["A) uncertainty phase, urgency phase, distress phase.", "B) uncertainty phase, distress phase, urgency phase.", "C) uncertainty phase, alert phase, distress phase and urgency phase.", "D) uncertainty phase, alert phase, distress phase."], correct: 3 },
-            { question: "A radio communications, \"Distress\" differs from \"Urgency\" because in the first case:", options: ["A) The aeroplane will not be able to reach a suitable aerodrome.", "B) The aeroplane or a passenger's safety require the flight immediately interrupted.", "C) There is a serious and imminent danger requiring immediate assistance.", "D) The aeroplane has suffered damages which impair its fitness to fly."], correct: 2 },
-            { question: "Aircraft \"A\" with an ATC clearance is flying in VMC conditions within a control area. Aircraft \"B\" with no ATC clearance is approaching at approximately the same altitude and on a converging course. Which has the right of way?", options: ["A) Aircraft \"A\" regardless of the direction which \"B\" is approaching", "B) Aircraft \"B\" regardless of the direction \"A\" is approaching", "C) Aircraft \"B\" if \"A\" is on its left", "D) Aircraft \"A\" if \"B\" is on its right"], correct: 2 },
-            { question: "Which of the following actions shall be taken in case of a controlled flight deviates from the track?", options: ["A) Adjust the heading of aircraft to regain track as soon as practicable", "B) Inform the ATC unit immediately", "C) If VMC, maintain this condition, waiting for the ATC instructions", "D) Notify ATC of the new track immediately and comply with instructions"], correct: 0 },
-            { question: "A signalman will ask the pilot to apply parking brakes by the following signals:", options: ["A) Horizontally moving his hands, fingers extended, palms toward ground", "B) Raise arm and hand, with fingers extended, horizontally in front of body, then clench fist", "C) Arms down, palms facing inwards, moving arms from extended position inwards.", "D) Crossing arms extended above his head"], correct: 1 },
-            { question: "An aircraft is flying under Instrument Flight Rules in an area where the visibility is unlimited and the sky is clear, when it totally loses radiocommunications. The procedure to be followed is:", options: ["A) continue flight onto destination, complying with last received clearances then with filed flight plan.", "B) descend to En-route Minimum Safe Altitude and join closest airfield open to IFR operations", "C) land on the closest appropriate aerodrome, then advise Air Traffic Services of landing", "D) adopt a VFR flight level and continue flight onto destination"], correct: 2 },
-            { question: "A four-engine aero-plane is about to take-off from an airport where poor weather conditions are prevailing. The closest accessible aerodrome is three flying hours away. The take-off minima to be observed at departure airfield are:", options: ["A) ceiling greater or equal to DH or MDH, and VH greater or equal to VH required for landing", "B) VH greater or equal to VH required for landing, and ceiling greater or equal to ceiling required for landing", "C) ceiling greater or equal to DH/MDH, and VH greater or equal to VH required for landing, with an available instrument approach procedure", "D) VH greater or equal to VH required for landing on the runway to be used"], correct: 2 },
-            { question: "While on IFR flight, a pilot has an emergency which causes a deviation from an ATC clearance. What action must be taken?", options: ["A) The appropriate ATC unit shall be notified of the deviation as soon as possible.", "B) Squawk 7700.", "C) The pilot-in-command shall submit a detailed report in writing to the appropriate authority within 24 hours.", "D) No action is needed if the pilot-in-command takes the decision."], correct: 0 },
-            { question: "A VFR flight when flying within or into areas, or along routes, designated by the appropriate ATS authority shall maintain continuous air-ground voice communication watch with and report its position to:", options: ["A) the Area Control Centre.", "B) the Flight Information Centre.", "C) the appropriate ATS unit providing flight information service.", "D) the appropriate ATS unit."], correct: 3 },
-            { question: "Which of the following is not an Air Traffic Service?", options: ["A) Information service.", "B) Search and Rescue service.", "C) Alerting service.", "D) ATC service."], correct: 1 },
-            { question: "The \"VMC and IMC\" terms are symbols of:", options: ["A) Meteorological conditions.", "B) Flight rules.", "C) Flight conditions.", "D) Visual conditions."], correct: 0 },
-            { question: "The minimum longitudinal separation based on time between aircraft at the same cruising level and following the same track is 15 minutes. This separation can be reduced to 10 minutes if:", options: ["A) Position reports are received at least every 30 minutes.", "B) Navigation aids permit frequent determination of position and speed.", "C) Both aircraft have a speed difference of at least 20 knots.", "D) Radar separation is used."], correct: 1 },
-            { question: "When two aircraft are approaching head-on or approximately so and there is danger of collision:", options: ["A) each shall alter its course to the right", "B) each shall alter its course to the left", "C) both shall gain altitude", "D) the larger aircraft has right of way"], correct: 0 },
-            { question: "An aircraft which is being overtaken by another aircraft has the right of way and the overtaking aircraft shall keep out of the way of the other aircraft by:", options: ["A) altering its course to the left", "B) altering its course to the right", "C) gaining altitude", "D) descending below the overtaken aircraft"], correct: 1 },
-            { question: "A series of green flashes from the ground to an aircraft in flight means:", options: ["A) Return for landing", "B) Land at this aerodrome and proceed to the apron", "C) Cleared to land", "D) Give way to other aircraft"], correct: 0 },
-            { question: "The word \"TIM\" is the prefix for:", options: ["A) Information related to a technical failure of an aircraft.", "B) A message related to a meteorological information.", "C) An identification of a radio navigation aid.", "D) A message containing a time check."], correct: 2 },
-            { question: "If the pilot of an aircraft, equipped with SSR transponder, is forced to land by an intercepting aircraft, he shall select on mode A:", options: ["A) 7700", "B) 7600", "C) 7500", "D) 2000"], correct: 0 },
-            { question: "What is the meaning of a steady red light from the tower to an aircraft on the ground?", options: ["A) Stop", "B) Vacate the runway immediately", "C) Cleared to taxi", "D) Return to starting point on the aerodrome"], correct: 0 },
-            { question: "A double white cross displayed horizontally in the signal square means:", options: ["A) Glider flying is in progress", "B) The aerodrome is used by gliders only", "C) Need special care during approach and landing", "D) Landing is prohibited"], correct: 0 },
-            { question: "The PAPI system consists of a wing bar of:", options: ["A) 4 sharp transition multi-lamp units equally spaced", "B) 2 multi-lamp units", "C) 6 multi-lamp units", "D) 3 multi-lamp units"], correct: 0 },
-            { question: "In the PAPI system, the aircraft is on the glide path when the two units nearest to the runway are:", options: ["A) red and the two units farthest from the runway are white", "B) white and the two units farthest from the runway are red", "C) red and all other units are white", "D) white and all other units are red"], correct: 0 },
-            { question: "Runway-lead-in lighting system shall be provided where it is desired to provide visual guidance along a specific approach path, for reasons such as:", options: ["A) hazardous terrain or for purposes of noise abatement.", "B) a low cloud base.", "C) heavy traffic.", "D) poor runway surface."], correct: 0 },
-            { question: "Where a runway has a displaced threshold, the runway edge lights between the beginning of the runway and the displaced threshold shall show:", options: ["A) red in the direction of approach", "B) white in the direction of approach", "C) green in the direction of approach", "D) blue in the direction of approach"], correct: 0 },
-            { question: "Runway threshold lights shall be:", options: ["A) fixed unidirectional lights showing green in the direction of approach to the runway.", "B) fixed omnidirectional lights showing green.", "C) flashing white lights.", "D) fixed bidirectional lights showing red and green."], correct: 0 },
-            { question: "The objective of the Alerting Service is to:", options: ["A) notify appropriate organizations regarding aircraft in need of search and rescue aid.", "B) provide advice and information useful for the safe and efficient conduct of flights.", "C) prevent collisions between aircraft.", "D) expedite and maintain an orderly flow of air traffic."], correct: 0 },
-            { question: "An aircraft is considered to be in the 'Distress Phase' (DETRESFA) when:", options: ["A) there is reasonable certainty that the aircraft and its occupants are threatened by grave and imminent danger.", "B) no communication has been received from the aircraft within a period of 30 minutes.", "C) the aircraft has been cleared to land and fails to land within 5 minutes.", "D) fuel on board is considered to be exhausted."], correct: 0 },
-            { question: "The search and rescue signals for use by survivors are:", options: ["A) specified in ICAO Annex 12.", "B) decided by the commander of the rescue aircraft.", "C) specified in the aircraft flight manual.", "D) found in the national AIP."], correct: 0 },
-            { question: "The 'INCERFA' phase is initiated when:", options: ["A) no communication has been received from an aircraft within a period of 30 minutes after the time it should have been received.", "B) an aircraft fails to arrive within 30 minutes of the estimated time of arrival.", "C) information is received which indicates that the operating efficiency of the aircraft has been impaired.", "D) both A and B are correct."], correct: 3 },
-            { question: "An IFR flight shall not be flown at a height less than:", options: ["A) 1000 ft above the highest obstacle within 8 km of the estimated position of the aircraft over high terrain.", "B) 2000 ft above the highest obstacle within 8 km of the estimated position of the aircraft over high terrain.", "C) 1500 ft above the highest obstacle.", "D) 500 ft above the ground."], correct: 1 },
-            { question: "A Marshaller will signal to the pilot 'All clear' by:", options: ["A) raising right arm with fist clenched and thumb extended upwards.", "B) crossing arms above head.", "C) waving both arms horizontally.", "D) moving right hand in a circle."], correct: 0 },
-            { question: "The signal to an aircraft in flight 'Aerodrome unsafe, do not land' is:", options: ["A) a series of red flashes.", "B) a steady red light.", "C) a red pyrotechnic light.", "D) a flashing green light."], correct: 0 },
-            { question: "Visual flight rules (VFR) are not permitted to fly above:", options: ["A) FL 200", "B) FL 150", "C) FL 100", "D) FL 290"], correct: 0 },
-            { question: "Which of the following is correct regarding the right of way for landing?", options: ["A) An aircraft in the final stages of an approach to land has right of way over an aircraft on the ground.", "B) An aircraft at a higher level has right of way over one at a lower level.", "C) Motor-driven aircraft shall give way to gliders.", "D) Both A and C are correct."], correct: 3 },
-            { question: "When an aircraft is in the state of uncertainty phase (INCERFA), the ATS unit will notify the:", options: ["A) Rescue Coordination Centre (RCC).", "B) Operator.", "C) Aerodrome authority.", "D) Both A and B."], correct: 3 },
-            { question: "Taxiway edge lights shall be:", options: ["A) fixed lights showing blue.", "B) fixed lights showing green.", "C) flashing lights showing blue.", "D) fixed lights showing yellow."], correct: 0 },
-            { question: "The color of the taxiway center line lights on a taxiway other than an exit taxiway shall be:", options: ["A) green", "B) blue", "C) yellow", "D) white"], correct: 0 },
-            { question: "Threshold identification lights are:", options: ["A) flashing white lights.", "B) steady green lights.", "C) steady white lights.", "D) flashing green lights."], correct: 0 },
-            { question: "The duration of the 'uncertainty phase' for a missing aircraft is usually:", options: ["A) 30 minutes", "B) 1 hour", "C) 15 minutes", "D) 2 hours"], correct: 0 },
-            { question: "An aircraft is in the 'Alert Phase' (ALERFA) when:", options: ["A) following the uncertainty phase, subsequent attempts to establish communication with the aircraft have failed.", "B) an aircraft has been cleared to land and fails to land within five minutes and communication has not been re-established.", "C) information is received which indicates that the operating efficiency of the aircraft has been impaired, but not to the extent that a forced landing is likely.", "D) all the above."], correct: 3 },
-            { question: "ICAO Annex 12 deals with:", options: ["A) Search and Rescue.", "B) Rules of the Air.", "C) Aerodromes.", "D) Facilitation."], correct: 0 },
-            { question: "Ground-to-air visual codes for use by survivors (X) means:", options: ["A) Unable to proceed", "B) Require medical assistance", "C) Require assistance", "D) Yes"], correct: 1 },
-            { question: "Ground-to-air visual codes for use by survivors (V) means:", options: ["A) Require assistance", ") Require medical assistance", "C) No", "D) Yes"], correct: 0 },
-            { question: "What is the standard transponder code for an aircraft experiencing radio failure?", options: ["A) 7600", "B) 7500", "C) 7700", "D) 2000"], correct: 0 },
-            { question: "What is the transponder code for an aircraft subject to unlawful interference?", options: ["A) 7500", "B) 7600", "C) 7700", "D) 7000"], correct: 0 },
-            { question: "A vertical red arrow in the signal square means:", options: ["A) Light aircraft take-off and land on the same runway", "B) Use caution, work in progress", "C) Flight of gliders in progress", "D) After take-off and before landing, all turns should be to the left"], correct: 0 },
-            { question: "The color of the lights for a 'Stop bar' is:", options: ["A) red", "B) yellow", "C) green", "D) white"], correct: 0 },
-            { question: "A signalman with arms above head, palms facing inwards and moving them backwards and forwards means:", options: ["A) Straight ahead", "B) Stop", "C) Move back", "D) Turn left"], correct: 2 },
-            { question: "A signalman with right arm and wand extended at right angle to body and left hand makes beckoning gesture means:", options: ["A) Turn left", "B) Turn right", "C) Stop", "D) Slow down"], correct: 0 },
-            { question: "The minimum height for VFR flight over congested areas of cities or settlements shall be:", options: ["A) 1000 ft above the highest obstacle within a radius of 600m.", "B) 500 ft above the ground.", "C) 2000 ft above the highest obstacle.", "D) 1500 ft above the ground."], correct: 0 },
-            { question: "An aircraft shall be equipped with a survival radio when:", options: ["A) flying over areas where search and rescue would be especially difficult.", "B) flying over water more than 50 NM from shore.", "C) on all international flights.", "D) both A and B."], correct: 0 },
-            { question: "Search and rescue services are provided:", options: ["A) on a 24-hour basis.", "B) during daylight hours only.", "C) when requested by an aircraft.", "D) only within controlled airspace."], correct: 0 },
-            { question: "ICAO Annex 17 deals with:", options: ["A) Security - Safeguarding International Civil Aviation.", "B) Aircraft Accident Investigation.", "C) Environmental Protection.", "D) Personnel Licensing."], correct: 0 },
-            { question: "The primary purpose of the 'Flight Information Service' is to:", options: ["A) provide advice and information useful for the safe and efficient conduct of flights.", "B) prevent collisions between aircraft.", "C) prevent collisions between aircraft and obstructions.", "D) notify organizations regarding aircraft in need of search and rescue aid."], correct: 0 },
-            { question: "Who is responsible for the provision of search and rescue services within a Search and Rescue Region (SRR)?", options: ["A) The State which has accepted responsibility for that region.", "B) ICAO.", "C) The United Nations.", "D) The military."], correct: 0 },
-            { question: "An aircraft flying at night shall display:", options: ["A) anti-collision lights and navigation lights.", "B) landing lights only.", "C) strobe lights only.", "D) logo lights."], correct: 0 },
-            { question: "When two aircraft are on converging courses at approximately the same level:", options: ["A) the aircraft which has the other on its right shall give way.", "B) the aircraft which has the other on its left shall give way.", "C) both shall turn left.", "D) the larger aircraft has the right of way."], correct: 0 },
-            { question: "A 'horizontal white dumbbell' in the signal square means:", options: ["A) landing and take-offs shall be on runways only.", "B) landing is prohibited.", "C) glider flying in progress.", "D) take-offs and landings on runways but other movements on the grass."], correct: 0 },
-            { question: "The color of the taxiway center line lights on an exit taxiway (from runway) shall be:", options: ["A) alternate green and yellow.", "B) green.", "C) yellow.", "D) blue."], correct: 0 },
-            { question: "The abbreviation 'SAR' stands for:", options: ["A) Search and Rescue", "B) Standard Arrival Route", "C) Surveillance Air Radar", "D) Special Air Report"], correct: 0 },
-            { question: "Which document contains the Standards and Recommended Practices (SARPs) for Air Traffic Services?", options: ["A) Annex 11", "B) Annex 2", "C) Annex 14", "D) Annex 12"], correct: 0 },
-            { question: "A signalman with arms down, palms facing inwards, moving arms from extended position inwards means:", options: ["A) Chocks inserted", "B) Chocks removed", "C) Cut engines", "D) Slow down"], correct: 0 },
-            { question: "A steady green light from the tower to an aircraft in flight means:", options: ["A) Cleared to land", "B) Return for landing", "C) Give way and continue circling", "D) Aerodrome unsafe"], correct: 0 },
-            { question: "A series of white flashes from the tower to an aircraft on the ground means:", options: ["A) Return to starting point on the aerodrome", "B) Cleared to taxi", "C) Stop", "D) Vacate the runway"], correct: 0 },
-            { question: "Runway end lights shall be:", options: ["A) fixed unidirectional lights showing red in the direction of the runway.", "B) flashing red lights.", "C) steady green lights.", "D) omnidirectional white lights."], correct: 0 },
-            { question: "Threshold lights are placed at:", options: ["A) the beginning of the runway or the displaced threshold.", "B) the midpoint of the runway.", "C) the end of the runway.", "D) the taxiway entrance."], correct: 0 },
-            { question: "SAR survival code 'N' means:", options: ["A) No", "B) Yes", "C) Negative", "D) Not needed"], correct: 0 },
-            { question: "SAR survival code 'Y' means:", options: ["A) Yes", "B) No", "C) Yield", "D) Yellow"], correct: 0 },
-            { question: "Search and Rescue services are organized into regions called:", options: ["A) Search and Rescue Regions (SRRs)", "B) Flight Information Regions (FIRs)", "C) Control Areas (CTAs)", "D) Terminal Areas (TMAs)"], correct: 0 },
-            { question: "A Marshaller crossing arms above head with wands means:", options: ["A) Emergency stop", "B) Continue straight", "C) Cut engines", "D) Slow down"], correct: 0 },
-            { question: "Which Annex to the ICAO Convention deals with Rules of the Air?", options: ["A) Annex 2", "B) Annex 11", "C) Annex 14", "D) Annex 6"], correct: 0 },
-            { question: "Except when necessary for take-off or landing, VFR flights shall not be flown over open water at a height less than:", options: ["A) 500 ft", "B) 1000 ft", "C) 2000 ft", "D) 1500 ft"], correct: 0 },
-            { question: "Which transponder code is used to indicate a general emergency?", options: ["A) 7700", "B) 7600", "C) 7500", "D) 7000"], correct: 0 },
-            { question: "Aerodrome lighting 'PAPI' stands for:", options: ["A) Precision Approach Path Indicator", "B) Pulse Approach Position Indicator", "C) Pilot Approach Path Indicator", "D) Perimeter Aerodrome Position Indicator"], correct: 0 },
-            { question: "The color of the lights of the runway threshold is:", options: ["A) green", "B) red", "C) white", "D) yellow"], correct: 0 },
-            { question: "The color of the lights at the end of the runway is:", options: ["A) red", "B) green", "C) white", "D) yellow"], correct: 0 },
-            { question: "The SAR signal 'an aircraft circling the survivors' indicates:", options: ["A) that the signal has been understood.", "B) that survivors should move.", "C) that the rescue is being cancelled.", "D) nothing in particular."], correct: 0 },
-            { question: "Ground-to-air visual code 'L' means:", options: ["A) Require fuel and oil", "B) Require food and water", "C) Require map and compass", "D) Require engine repair"], correct: 0 },
-            { question: "Ground-to-air visual code 'W' means:", options: ["A) Require engineer", "B) Require doctor", "C) Require water", "D) Require weapons"], correct: 1 },
-            { question: "The abbreviation 'VFR' stands for:", options: ["A) Visual Flight Rules", "B) Very Fast Route", "C) Vertical Flight Rule", "D) Variable Flight Range"], correct: 0 },
-            { question: "The abbreviation 'IFR' stands for:", options: ["A) Instrument Flight Rules", "B) International Flight Rules", "C) Internal Flight Regulation", "D) Immediate Flight Route"], correct: 0 },
-            { question: "The 'Rescue Coordination Centre' is responsible for:", options: ["A) coordinating search and rescue operations within its region.", "B) providing air traffic control.", "C) managing airport ground traffic.", "D) aircraft maintenance."], correct: 0 },
-            { question: "Rescue equipment dropped to survivors is usually colored according to a code. Black indicates:", options: ["A) Miscellaneous equipment", "B) Food and water", "C) Medical supplies", "D) Protective clothing"], correct: 0 },
-            { question: "The approach light system for CAT 1 ILS should have a length of:", options: ["A) 900 metres", "B) 420 metres", "C) 1000 metres", "D) 1200 metres"], correct: 0 },
-            { question: "One of the main objectives of ICAO is to:", options: ["A) develop principles and technique for international aviation", "B) approve ticket prices", "C) approve new airlines", "D) manage all national airports"], correct: 0 },
-            { question: "Change from IFR to VFR will always take place:", options: ["A) on the initiative of the aircraft commander", "B) as instructed by ATC", "C) automatically in VMC", "D) when leaving controlled airspace"], correct: 0 },
-            { question: "ICAO members must inform ICAO about:", options: ["A) differences from the standards in any of the Annexes", "B) ticket price changes", "C) domestic flight schedules", "D) pilot salary changes"], correct: 0 }
-        ];
+<button class="main-btn" onclick="startExam()">
+BẮT ĐẦU THI
+</button>
 
-        // Tự động chia 100 câu thành 5 bộ đề
-        const QUESTIONS_PER_QUIZ = 20;
-        const quizList = Array.from({ length: 5 }, (_, i) => ({
-            id: i + 1,
-            title: `Bộ đề thi số ${i + 1}`,
-            questions: allQuestionsData.slice(i * QUESTIONS_PER_QUIZ, (i + 1) * QUESTIONS_PER_QUIZ)
-        }));
+</div>
 
-        let userName = "";
-        let currentQuizObj = null;
-        let currentIndex = 0;
-        let userAnswers = {};
-        let timeLeft = 0;
-        let timerInterval = null;
+</div>
 
-        function showScreen(id) {
-            document.querySelectorAll('.container > div').forEach(div => div.classList.add('hidden'));
-            document.getElementById(id).classList.remove('hidden');
-            document.getElementById('main-nav').classList.toggle('hidden', id === 'login-screen');
-            window.scrollTo(0, 0);
-        }
+<!-- DEV -->
 
-        function login() {
-            const input = document.getElementById('username-input').value.trim();
-            if(!input) {
-                alert("Vui lòng nhập tên để bắt đầu!");
-                return;
-            }
-            userName = input;
-            document.getElementById('user-greeting').innerText = "👤 " + userName;
-            renderDashboard();
-            showScreen('dashboard-screen');
-        }
+<div id="devScreen">
 
-        function renderDashboard() {
-            const grid = document.getElementById('quiz-list');
-            grid.innerHTML = "";
-            quizList.forEach(q => {
-                const card = document.createElement('div');
-                card.className = "quiz-card";
-                card.innerHTML = `
-                    <h3>${q.title}</h3>
-                    <p style="color: #666; font-size: 14px;">Câu ${q.id*20-19} đến ${q.id*20}</p>
-                    <p style="color: #666; font-size: 14px;">Số câu: ${q.questions.length} | 20 phút</p>
-                    <button onclick="startQuiz(${q.id})" style="width: 100%; margin-top: 10px;">Bắt đầu</button>
-                `;
-                grid.appendChild(card);
-            });
-        }
+<div class="dev-panel">
 
-        function startQuiz(id) {
-            currentQuizObj = quizList.find(x => x.id === id);
-            userAnswers = {};
-            currentIndex = 0;
-            timeLeft = 20 * 60;
-            
-            document.getElementById('current-quiz-title').innerText = currentQuizObj.title;
-            renderPalette();
-            loadQuestion();
-            
-            clearInterval(timerInterval);
-            timerInterval = setInterval(updateTimer, 1000);
-            showScreen('quiz-screen');
-        }
+<h1>DEVELOPER MODE</h1>
 
-        function updateTimer() {
-            if(timeLeft <= 0) {
-                autoSubmit();
-                return;
-            }
-            timeLeft--;
-            const m = Math.floor(timeLeft/60).toString().padStart(2,'0');
-            const s = (timeLeft%60).toString().padStart(2,'0');
-            document.getElementById('timer').innerText = `${m}:${s}`;
-        }
+<p style="margin-top:10px;">
+Paste bộ câu hỏi trực tiếp hoặc kéo thả file TXT
+</p>
 
-        function renderPalette() {
-            const p = document.getElementById('question-palette');
-            p.innerHTML = "";
-            currentQuizObj.questions.forEach((_, i) => {
-                const b = document.createElement('div');
-                b.className = 'palette-btn';
-                b.id = `pal-${i}`;
-                b.innerText = i + 1;
-                b.onclick = () => { currentIndex = i; loadQuestion(); };
-                p.appendChild(b);
-            });
-        }
+<textarea id="bulkInput"></textarea>
 
-        function loadQuestion() {
-            const q = currentQuizObj.questions[currentIndex];
-            document.getElementById('question-number').innerText = `Câu hỏi ${currentIndex + 1}/${currentQuizObj.questions.length}`;
-            document.getElementById('question-text').innerText = q.question;
-            
-            const container = document.getElementById('options-container');
-            container.innerHTML = "";
-            
-            q.options.forEach((opt, i) => {
-                const lbl = document.createElement('label');
-                lbl.className = `option-lbl ${userAnswers[currentIndex] === i ? 'selected' : ''}`;
-                lbl.innerHTML = `<input type="radio" name="opt" onchange="selectOption(${i})" ${userAnswers[currentIndex] === i ? 'checked' : ''}> ${opt}`;
-                container.appendChild(lbl);
-            });
+<div class="dropzone" id="dropZone">
+KÉO THẢ FILE TXT VÀO ĐÂY
+</div>
 
-            document.querySelectorAll('.palette-btn').forEach(btn => btn.classList.remove('active'));
-            document.getElementById(`pal-${currentIndex}`).classList.add('active');
-            
-            document.getElementById('btn-prev').style.visibility = currentIndex === 0 ? 'hidden' : 'visible';
-            document.getElementById('btn-next').innerText = currentIndex === currentQuizObj.questions.length - 1 ? 'Hoàn tất' : 'Tiếp theo';
-        }
+<div style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap;">
 
-        function selectOption(i) {
-            userAnswers[currentIndex] = i;
-            document.getElementById(`pal-${currentIndex}`).classList.add('answered');
-            loadQuestion();
-        }
+<button class="action-btn blue" onclick="saveQuestions()">
+LƯU CÂU HỎI
+</button>
 
-        function nextQuestion() {
-            if(currentIndex < currentQuizObj.questions.length - 1) { 
-                currentIndex++; 
-                loadQuestion(); 
-            } else {
-                confirmSubmit();
-            }
-        }
-        function prevQuestion() {
-            if(currentIndex > 0) { currentIndex--; loadQuestion(); }
-        }
+<button class="action-btn orange" onclick="renderEditor()">
+XEM / CHỈNH SỬA CÂU HỎI
+</button>
 
-        function confirmSubmit() {
-            const answeredCount = Object.keys(userAnswers).length;
-            let msg = `Bạn đã làm ${answeredCount}/${currentQuizObj.questions.length} câu. Bạn có chắc muốn nộp bài?`;
-            if (confirm(msg)) {
-                processResult();
-            }
-        }
+<button class="action-btn red" onclick="closeDev()">
+QUAY VỀ
+</button>
 
-        function autoSubmit() {
-            alert("Hết thời gian làm bài! Hệ thống sẽ tự động nộp.");
-            processResult();
-        }
+</div>
 
-        function processResult() {
-            clearInterval(timerInterval);
-            let score = 0;
-            const reviewList = document.getElementById('review-list');
-            reviewList.innerHTML = "";
+<div class="editor-list" id="editorList"></div>
 
-            currentQuizObj.questions.forEach((q, i) => {
-                const isCorrect = userAnswers[i] === q.correct;
-                if(isCorrect) score++;
+</div>
 
-                const div = document.createElement('div');
-                div.className = "review-item";
-                div.innerHTML = `
-                    <div class="review-q">${i+1}. ${q.question}</div>
-                    <div class="review-a">Đáp án của bạn: <span class="${isCorrect ? 'correct-text':'wrong-text'}">${userAnswers[i] !== undefined ? q.options[userAnswers[i]] : 'Chưa chọn'}</span></div>
-                    ${!isCorrect ? `<div class="review-a">Đáp án đúng: <span class="correct-text">${q.options[q.correct]}</span></div>` : ''}
-                `;
-                reviewList.appendChild(div);
-            });
+</div>
 
-            document.getElementById('score-display').innerText = `${score}/${currentQuizObj.questions.length}`;
-            document.getElementById('feedback-text').innerText = score >= (currentQuizObj.questions.length/2) ? "Kết quả: ĐẠT ✅" : "Kết quả: CHƯA ĐẠT ❌";
-            
-            saveHistory(currentQuizObj.title, score);
-            showScreen('result-screen');
-        }
+<!-- EXAM -->
 
-        function toggleReview() {
-            document.getElementById('review-section').classList.toggle('hidden');
-        }
+<div id="examScreen" class="hidden">
 
-        function saveHistory(title, score) {
-            const h = JSON.parse(localStorage.getItem('quiz_history_nang_dinh') || '[]');
-            h.unshift({ date: new Date().toLocaleString('vi-VN'), title, score: score + "/20" });
-            localStorage.setItem('quiz_history_nang_dinh', JSON.stringify(h));
-        }
+<div class="topbar">
 
-        function showHistory() {
-            const h = JSON.parse(localStorage.getItem('quiz_history_nang_dinh') || '[]');
-            const body = document.getElementById('history-body');
-            body.innerHTML = h.map(x => `
-                <tr>
-                    <td style="padding:15px; border-bottom:1px solid #eee">${x.date}</td>
-                    <td style="padding:15px; border-bottom:1px solid #eee">${x.title}</td>
-                    <td style="padding:15px; border-bottom:1px solid #eee; font-weight:bold">${x.score}</td>
-                </tr>
-            `).join('') || '<tr><td colspan="3" class="text-center" style="padding:20px">Chưa có lịch sử làm bài</td></tr>';
-            showScreen('history-screen');
-        }
+<div class="brand">
 
-        function goHome() {
-            clearInterval(timerInterval);
-            showScreen('dashboard-screen');
-            renderDashboard();
-        }
-    </script>
+<img src="https://upload.wikimedia.org/wikipedia/commons/4/47/Logo_of_Vietnam_Helicopter_Corporation.png">
+
+<div>
+<h1>NĂNG ĐỊNH TOWER 2026</h1>
+<p>CÔNG TY TRỰC THĂNG MIỀN NAM - TRUNG TÂM CHỈ HUY ĐIỀU HÀNH BAY</p>
+</div>
+
+</div>
+
+<div class="top-actions">
+
+<button class="top-btn" onclick="toggleTheme()">
+Theme
+</button>
+
+<button class="top-btn" onclick="goHome()">
+Home
+</button>
+
+</div>
+
+</div>
+
+<div class="exam-body">
+
+<div class="sidebar">
+
+<div class="student-card">
+
+<div class="student-name" id="studentDisplay"></div>
+
+<div class="timer" id="timer">
+45:00
+</div>
+
+</div>
+
+<div class="grid-title">
+QUESTION MATRIX
+</div>
+
+<div class="question-grid" id="questionGrid"></div>
+
+</div>
+
+<div class="main">
+
+<div class="question-card">
+
+<div class="question-number" id="questionNumber"></div>
+
+<div class="question-text" id="questionText"></div>
+
+<div id="optionsContainer"></div>
+
+<div class="bottom-bar">
+
+<div class="group">
+
+<button class="action-btn blue" onclick="prevQuestion()">
+◀ Previous
+</button>
+
+<button class="action-btn blue" onclick="nextQuestion()">
+Next ▶
+</button>
+
+</div>
+
+<button class="action-btn red" onclick="openSubmitModal()">
+SUBMIT
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- MODAL -->
+
+<div id="submitModal">
+
+<div class="modal-card">
+
+<h2>Bạn chắc chắn muốn nộp bài?</h2>
+
+<button class="action-btn red" style="width:100%;" onclick="submitExam()">
+NỘP BÀI
+</button>
+
+<button class="action-btn blue" style="width:100%;margin-top:10px;" onclick="closeSubmitModal()">
+HUỶ
+</button>
+
+</div>
+
+</div>
+
+<!-- RESULT -->
+
+<div id="resultPage">
+
+<div class="result-card">
+
+<div class="score" id="scoreText"></div>
+
+<div style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap;">
+
+<button class="action-btn blue" onclick="scrollReview()">
+XEM ĐÁP ÁN
+</button>
+
+<button class="action-btn orange" onclick="restartExam()">
+THI LẠI
+</button>
+
+<button class="action-btn blue" onclick="exportPDF()">
+EXPORT PDF
+</button>
+
+<button class="action-btn red" onclick="goHome()">
+VỀ MÀN HÌNH CHÍNH
+</button>
+
+</div>
+
+</div>
+
+<div class="result-card">
+
+<h2>LỊCH SỬ THI</h2>
+
+<div id="historyBox"></div>
+
+</div>
+
+<div id="reviewBox"></div>
+
+</div>
+
+<script>
+
+
+let questionBank = [];
+let questions = [];
+let answers = {};
+let currentQuestion = 0;
+let timer = 45 * 60;
+let enterPress = 0;
+
+/* LOAD */
+
+function loadBank(){
+
+let saved = localStorage.getItem("questionBank");
+
+if(saved){
+questionBank = JSON.parse(saved);
+}else{
+
+questionBank = [
+
+{
+question:"Except when a clearance is obtained from an ATC unit, a VFR flight cannot enter or leave a control zone when ceiling is less than:",
+options:[
+"1 500 feet or visibility is less than 5 km",
+"1 000 feet or visibility is less than 5 km",
+"2 000 feet or visibility is less than 5 km",
+"1 000 feet or visibility is less than 8 km"
+],
+correct:0
+},
+
+{
+question:"The person who has final authority as to the disposition of an aircraft during flight time is:",
+options:[
+"The airliner operator",
+"The commander",
+"The ATC controller if the aircraft is flying in a controlled airspace",
+"The aircraft owner"
+],
+correct:1
+},
+
+{
+question:"Which of the following flights has the greatest priority to land?",
+options:[
+"Emergency aircraft",
+"Military aircraft",
+"VIP (Head of state) aircraft",
+"Hospital aircraft carrying a very sick person needing immediate medical attention"
+],
+correct:0
+},
+
+{
+question:"An aircraft flying above the sea between 4 500 feet MSL and 9 000 feet MSL outside controlled airspace under VFR, must remain on principle at least:",
+options:[
+"Clear of clouds and in sight of the surface; 8 km visibility.",
+"2 000 feet horizontally, 1000 feet vertically from clouds; 5 km visibility.",
+"1 500 m horizontally, 1000 feet vertically from clouds; 5 km visibility.",
+"1500 m horizontally, 1000 feet vertically from clouds; 8 km visibility."
+],
+correct:2
+},
+
+{
+question:"An aircraft intercepted by another aircraft, if equipped with SSR transponder shall, unless otherwise instructed by the appropriate ATS unit, select one of the following codes on mode A:",
+options:[
+"7600",
+"7000",
+"7700",
+"7500"
+],
+correct:2
+},
+
+{
+question:"Which action shall be taken by an aircraft in the traffic pattern of an aerodrome, experiencing radio failure to indicate difficulties which compel it to land without requiring immediate assistance?",
+options:[
+"Switching on and off three times the landing lights",
+"Switching on and off four times the landing lights",
+"Switching on and off four times the navigation lights",
+"The repeated switching on and off of the landing lights"
+],
+correct:3
+},
+
+{
+question:"If radio contact with the intercepting aircraft is established but communication on a common language is not possible, which phrase should be pronounced by the intercepted aircraft to communicate that he is unable to comply with the instructions received?",
+options:[
+"UNABLE TO COMPLY",
+"NOT POSSIBLE",
+"CAN NOT",
+"CAN NOT COMPLY"
+],
+correct:2
+},
+
+{
+question:"A flashing red light from control tower during an approach to land means:",
+options:[
+"The airport is unsafe, do not land",
+"The airport is temporarily closed, continue circling",
+"Give way to other aircraft in emergency",
+"Continue circling and wait for further instructions"
+],
+correct:0
+},
+
+{
+question:"The runway edge lights shall be:",
+options:[
+"Red",
+"White",
+"Blue",
+"Green"
+],
+correct:1
+},
+
+{
+question:"The aerodrome category for rescue and fire fighting is based on:",
+options:[
+"The longest aeroplane maximum width only",
+"The over-all length of the longest aeroplane normally using the aerodrome and its maximum fuselage width",
+"The over-all length of the longest aeroplane normally using the aerodrome and its maximum fuselage weight",
+"The over-all length of the longest aeroplane"
+],
+correct:1
+},
+
+{
+question:"The units responsible for promoting efficient organization of search and rescue service are:",
+options:[
+"Area control centre, flight information centre and rescue coordination centre",
+"Rescue coordination centre and rescue sub-centres",
+"Alerting centre and rescue coordination centre",
+"Flight information centre and rescue coordination centre"
+],
+correct:1
+},
+
+{
+question:"Just before arriving on the apron, taxiing inadvertently on the grass, a wheel falls into a hole, which seriously damages the aircraft and obliges the crew to delay the departure.",
+options:[
+"Only insurance and maintenance action is required",
+"This is an operational irregularity only",
+"This is an incident and must be reported within 48 hours",
+"This is an accident and the crew must follow the relevant procedure"
+],
+correct:3
+},
+
+{
+question:"The Alerting Service is provided by:",
+options:[
+"The ATS unit responsible for the aircraft at that moment",
+"The ATC unit responsible for the aircraft when provided with 121.5 MHz",
+"Only by ATC units",
+"The Area Control Centres"
+],
+correct:0
+},
+
+{
+question:"The phases related to an aircraft in emergency or believed in emergency are:",
+options:[
+"Uncertainty phase, urgency phase, distress phase",
+"Uncertainty phase, distress phase, urgency phase",
+"Uncertainty phase, alert phase, distress phase and urgency phase",
+"Uncertainty phase, alert phase, distress phase"
+],
+correct:3
+},
+
+{
+question:"A radio communication 'Distress' differs from 'Urgency' because in the first case:",
+options:[
+"The aeroplane will not be able to reach a suitable aerodrome",
+"The aeroplane or passenger safety requires flight interruption",
+"There is a serious and imminent danger requiring immediate assistance",
+"The aeroplane has suffered damages impairing fitness to fly"
+],
+correct:2
+},
+
+{
+question:"Aircraft A with an ATC clearance is flying in VMC within a control area. Aircraft B with no ATC clearance is approaching at approximately the same altitude and on a converging course. Which has the right of way?",
+options:[
+"Aircraft A regardless of direction",
+"Aircraft B regardless of direction",
+"Aircraft B if A is on its left",
+"Aircraft A if B is on its right"
+],
+correct:2
+},
+
+{
+question:"Which of the following actions shall be taken in case of a controlled flight deviates from the track?",
+options:[
+"Adjust the heading of aircraft to regain track as soon as practicable",
+"Inform the ATC unit immediately",
+"If VMC maintain this condition waiting for ATC",
+"Notify ATC of the new track immediately"
+],
+correct:0
+},
+
+{
+question:"A signalman will ask the pilot to apply parking brakes by the following signals:",
+options:[
+"Horizontally moving his hands, fingers extended, palms toward ground",
+"Raise arm and hand horizontally then clench fist",
+"Arms down, palms facing inwards",
+"Crossing arms extended above his head"
+],
+correct:1
+},
+
+{
+question:"An aircraft is flying under IFR in an area where visibility is unlimited and sky is clear when it totally loses radiocommunications. The procedure to be followed is:",
+options:[
+"Continue to destination",
+"Descend to minimum safe altitude and divert",
+"Land on the closest appropriate aerodrome and advise ATS",
+"Adopt a VFR flight level and continue"
+],
+correct:2
+},
+
+{
+question:"A four-engine aeroplane is about to take off from an airport where poor weather conditions prevail. The closest accessible aerodrome is three flying hours away. The take-off minima to be observed are:",
+options:[
+"Ceiling ≥ DH/MDH and visibility ≥ landing visibility with one engine out procedure available",
+"Visibility and ceiling ≥ landing minima",
+"Ceiling ≥ DH/MDH and visibility ≥ landing visibility with an available instrument approach procedure",
+"Visibility ≥ landing visibility only"
+],
+correct:2
+},
+
+{
+question:"The protection areas associated with instrument approach procedures are determined with the assumption that turns are performed at a bank angle of:",
+options:[
+"25° or the bank angle giving a 3°/s turn rate, whichever is lower",
+"25° for departures and 15° for missed approach",
+"Only 3°/s turn rate",
+"25° departures and approaches, 15° missed approach"
+],
+correct:0
+},
+
+{
+question:"In the ILS-approach, the OCA is referenced to:",
+options:[
+"Aerodrome elevation",
+"Mean sea level",
+"Aerodrome reference point",
+"Relevant runway threshold"
+],
+correct:1
+},
+
+{
+question:"You are on an IFR flight executing a circling approach. A descent below the MDA should not be made until:",
+options:[
+"Only statement 1",
+"Statements 2 and 3",
+"Statements 1 and 3",
+"Statements 1, 2 and 3"
+],
+correct:3
+},
+
+{
+question:"What will be your action if you cannot comply with a standard holding pattern?",
+options:[
+"A non-standard holding pattern is permitted",
+"Deviation is permitted",
+"Follow radio failure procedure",
+"Inform ATC immediately and request revised clearance"
+],
+correct:3
+},
+
+{
+question:"In a holding pattern all turns are to be made at a:",
+options:[
+"Maximum bank angle of 25°",
+"3°/s or 20° bank whichever is less",
+"3°/s or 25° bank whichever is less",
+"3°/s"
+],
+correct:2
+},
+
+{
+question:"Unless otherwise published or instructed by ATC, all turns after initial entry into the holding pattern shall be made:",
+options:[
+"First right then left",
+"Teardrop left then right",
+"To the right",
+"To the left"
+],
+correct:2
+},
+
+{
+question:"The pilot of a departing aircraft flying under IFR shall change the altimeter setting from QNH to standard setting 1013.25 hPa when passing:",
+options:[
+"Transition altitude",
+"Transition layer",
+"Transition level",
+"Level specified by ATC"
+],
+correct:0
+},
+
+{
+question:"What will be the transponder mode and code for radio communication failure?",
+options:[
+"Mode B 7600",
+"Mode A 7700",
+"Mode A 7600",
+"Mode A 7500"
+],
+correct:2
+},
+
+{
+question:"In which section of AIP are contained information elements relating to areas and/or routes for which meteorological service is provided?",
+options:[
+"RAC",
+"COM",
+"MET",
+"GEN"
+],
+correct:3
+},
+
+{
+question:"In which section of AIP are contained information elements relating to refuelling facilities and limitations on refuelling services?",
+options:[
+"AD",
+"FAL",
+"GEN",
+"SAR"
+],
+correct:0
+},
+
+{
+question:"In which section of AIP are contained information elements relating to prohibited, restricted and dangerous areas?",
+options:[
+"AGA",
+"ENR",
+"MAP",
+"GEN"
+],
+correct:1
+},
+
+{
+question:"A notice containing information concerning flight safety, air navigation, technical, administration or legislative matters and originated at the AIS of a state is called:",
+options:[
+"Aeronautical Information Publication (AIP)",
+"NOTAM",
+"AIRAC",
+"Aeronautical Information Circular (AIC)"
+],
+correct:3
+},
+
+{
+question:"A notice providing information on Rules of the Air, Air Traffic Services and Air Navigation Procedures and distributed in advance of its effective date is:",
+options:[
+"An ATS NOTAM",
+"An Advisory NOTAM",
+"An AIRAC",
+"A NOTAM RAC"
+],
+correct:2
+},
+
+{
+question:"Each contracting state shall provide an Aeronautical Information Service (AIS) and this shall include the preparation and origination of:",
+options:[
+"Only AIP and NOTAMs",
+"AIP, NOTAMs, Circular and AIRAC",
+"Only NOTAMs and Circulars",
+"Integrated Aeronautical Information Package"
+],
+correct:3
+},
+
+{
+question:"How many red lights must a pilot see, whose aircraft, in final approach, is following a normal glide path defined by a PAPI?",
+options:[
+"None",
+"1",
+"2",
+"3"
+],
+correct:2
+},
+
+{
+question:"Taxiway centre line lights other than an exit taxiway shall be:",
+options:[
+"Fixed lights showing green",
+"Fixed lights showing blue",
+"Fixed lights showing yellow",
+"Fixed lights showing white"
+],
+correct:0
+},
+
+{
+question:"In a precision approach category I lighting system, the centre line and crossbar lights shall be:",
+options:[
+"Fixed lights showing variable white",
+"Flashing lights showing variable white",
+"Fixed lights showing variable green",
+"Flashing lights showing variable green"
+],
+correct:0
+},
+
+{
+question:"The abbreviation PAPI stands for:",
+options:[
+"Precision Approach Path Indicator",
+"Precision Approach Path Index",
+"Precision Approach Power Indicator",
+"Precision Approach Power Index"
+],
+correct:0
+},
+
+{
+question:"The PAPI shall consist of:",
+options:[
+"Two wing bars of 4 units equally spaced",
+"Two wing bars of 6 units equally spaced",
+"A wing bar of 2 units equally spaced",
+"A wing bar of 4 units equally spaced"
+],
+correct:3
+},
+
+{
+question:"In the PAPI system the pilot will see the two units nearest the runway as red and the two units farthest from the runway as white when:",
+options:[
+"Only on the approach slope",
+"On or close to the approach slope",
+"Above the approach slope",
+"Below the approach slope"
+],
+correct:1
+},
+
+{
+question:"In the case of parallel runways, each runway designation number shall be supplemented:",
+options:[
+"By a letter, e.g. L and R",
+"By a letter, e.g. L, C and R",
+"By a number such as 0 and 01",
+"By a letter only for 2 parallel runways"
+],
+correct:1
+},
+
+{
+question:"Taxiway edge lights shall be:",
+options:[
+"Fixed showing blue",
+"Fixed showing green",
+"Fixed showing yellow",
+"Flashing showing blue"
+],
+correct:0
+},
+
+{
+question:"Runway end lights shall be:",
+options:[
+"Fixed lights showing variable white",
+"Fixed unidirectional lights showing red in the direction of the runway",
+"Fixed unidirectional lights showing white in the direction of the runway",
+"Fixed lights showing variable red"
+],
+correct:1
+},
+
+{
+question:"In the VASIS, how many light units are in each wing bar?",
+options:[
+"2",
+"4",
+"5",
+"3"
+],
+correct:3
+},
+
+{
+question:"High intensity obstacle lights should be:",
+options:[
+"Flashing white",
+"Flashing red",
+"Fixed red",
+"Fixed orange"
+],
+correct:0
+},
+
+{
+question:"Low intensity obstacle lights on fixed objects shall be:",
+options:[
+"Flashing yellow",
+"Fixed orange",
+"Fixed red",
+"Flashing red"
+],
+correct:2
+},
+
+{
+question:"Aerodrome traffic is:",
+options:[
+"All traffic on the manoeuvring area and flying in the vicinity of an aerodrome",
+"All traffic on the manoeuvring area",
+"All traffic on the movement area and flying in the vicinity of an aerodrome",
+"All traffic in the aerodrome circuit"
+],
+correct:0
+},
+
+{
+question:"Air Traffic Service unit means:",
+options:[
+"Air Traffic Control units, Flight Information Centres or Air Services Reporting Offices",
+"Air Traffic Control units and Flight Information Centres",
+"Air Traffic Control units and Air Services Reporting Offices",
+"Flight Information Centres and Air Services Reporting Offices"
+],
+correct:0
+},
+
+{
+question:"Which condition is requested so that an aerodrome may be considered controlled?",
+options:[
+"The aerodrome shall be provided with a Control Tower",
+"The aerodrome shall be located within a Control Zone",
+"The aerodrome shall be located within controlled airspace",
+"The aerodrome shall be located within a CTR and provided with a Control Tower"
+],
+correct:0
+},
+
+{
+question:"Flight Information Region (FIR) is an airspace within which the following services are provided:",
+options:[
+"Flight Information Service, Alerting Service and Advisory Service",
+"Flight Information Service only",
+"Flight Information Service and Advisory Service",
+"Flight Information Service and Alerting Service"
+],
+correct:3
+},
+
+{
+question:"Control Area (CTA) is defined as:",
+options:[
+"A controlled airspace extending upwards from the surface",
+"A controlled airspace extending upwards from 1000 feet AGL",
+"A controlled airspace extending upwards from a specified limit above the earth",
+"A controlled airspace extending upwards from 900 feet AGL"
+],
+correct:2
+},
+
+{
+question:"A Control Zone shall extend laterally to at least:",
+options:[
+"15 NM",
+"20 NM",
+"5 NM",
+"10 NM"
+],
+correct:2
+},
+
+{
+question:"A lower limit of a Control Area shall be established at a height above the ground level or water of not less than:",
+options:[
+"200 metres",
+"300 metres",
+"150 metres",
+"500 metres"
+],
+correct:0
+},
+
+{
+question:"The units providing Air Traffic Services are:",
+options:[
+"ACC, APP and TWR",
+"ACC, Advisory Centre, FIC, APP and TWR",
+"ACC, FIR, APP and TWR",
+"ACC, FIC, APP, TWR and ATS Reporting Office"
+],
+correct:3
+},
+
+{
+question:"The Approach Control Service is:",
+options:[
+"ATC service for IFR arrivals and departures only",
+"ATC service for IFR and VFR within a Control Zone",
+"ATC service for IFR traffic within a Control Zone",
+"ATC service provided for arriving and departing controlled flights"
+],
+correct:3
+},
+
+{
+question:"Air traffic control service is provided for the purpose of:",
+options:[
+"Preventing collisions and expediting and maintaining an orderly flow of air traffic",
+"Applying separation and expediting traffic flow",
+"Preventing collisions between controlled traffic only",
+"Avoiding collisions between all aircraft"
+],
+correct:0
+},
+
+{
+question:"Clearances will be issued by an ATC unit for the purpose of:",
+options:[
+"Providing advisory services",
+"Providing alerting services",
+"Achieving separation between controlled flights",
+"Providing flight information service"
+],
+correct:2
+},
+
+{
+question:"You receive an IFR enroute clearance stating: Clearance expires at 0920. What does it mean?",
+options:[
+"If not airborne until 0920, a new clearance has to be issued",
+"Do not take off before 0920",
+"The takeoff clearance is expected at 0920",
+"After 0920 return to the ramp and file a new flight plan"
+],
+correct:0
+},
+
+{
+question:"When are ATIS broadcasts updated?",
+options:[
+"Every 30 minutes in poor weather",
+"Only when runway or approach changes",
+"Only when ceiling or visibility changes",
+"Upon receipt of any official weather regardless of content change"
+],
+correct:3
+},
+
+{
+question:"Alert phase is defined as follows:",
+options:[
+"Aircraft and occupants are in emergency",
+"Aircraft has exhausted fuel",
+"A situation where apprehension exists as to the safety of an aircraft and its occupants",
+"Aircraft and occupants are threatened by danger"
+],
+correct:2
+},
+{
+question:"The rule governing flight over water for a single-engined aeroplane engaged in the public transport of passengers:",
+options:[
+"Limits flight to up to 10 minutes flying time from the nearest shore",
+"Limits flight to up to 8 NM from the nearest shore",
+"Limits such flight to a height sufficient to land safely if the engine fails",
+"Does not permit such flight in any circumstances"
+],
+correct:2
+},
+
+{
+question:"A flight plan shall be submitted prior to departure for a controlled flight at least:",
+options:[
+"50 minutes prior to leave the blocks",
+"60 minutes prior to departure",
+"10 minutes prior to departure",
+"30 minutes prior to leave the blocks"
+],
+correct:1
+},
+
+{
+question:"If radio communication failure is experienced on an IFR flight in IMC, generally the pilot shall:",
+options:[
+"Land on the nearest suitable aerodrome and report termination",
+"Try to get contact on other frequencies",
+"Transmit blind indicating details required at least 2 times",
+"Try to get contact on other frequencies and transmit blind important details 2 times"
+],
+correct:3
+},
+
+{
+question:"When in airspace where VFR is permitted, the pilot in command of an IFR flight wishes to continue under VFR until destination:",
+options:[
+"1 and 4",
+"2 and 4",
+"2 and 3",
+"1 and 3"
+],
+correct:0
+},
+
+{
+question:"A signalman will ask the pilot to apply parking brakes by:",
+options:[
+"Raising arm and hand horizontally then clenching fist",
+"Arms down palms inward moving arms inward",
+"Crossing arms above head",
+"Horizontally moving hands palms toward ground"
+],
+correct:0
+},
+
+{
+question:"In the event of a delay of a controlled flight, the submitted flight plan should be amended when the delay is:",
+options:[
+"60 minutes in excess of EOBT",
+"60 minutes in excess of ETD",
+"30 minutes in excess of EOBT",
+"30 minutes in excess of ETD"
+],
+correct:2
+},
+
+{
+question:"Position reports shall contain the following elements in order:",
+options:[
+"Aircraft identification, position, time, flight level/altitude, next position and time over, ensuing significant point",
+"Aircraft identification, position, flight level/altitude, time, next position",
+"Aircraft identification, position, time, TAS, flight level",
+"Aircraft identification, position, time, flight level, next position"
+],
+correct:0
+},
+
+{
+question:"Who is responsible for an ATC clearance to be safe in respect to terrain clearance?",
+options:[
+"ATS reporting office",
+"The pilot in command",
+"The aircraft operator",
+"ATC"
+],
+correct:1
+},
+
+{
+question:"In the event of a delay for an uncontrolled flight for which a flight plan has been submitted:",
+options:[
+"More than 60 minutes of ETD",
+"More than 30 minutes of departure",
+"More than 60 minutes of EOBT",
+"More than 30 minutes of EOBT"
+],
+correct:2
+},
+
+{
+question:"A pilot receiving an IFR clearance from ATC should:",
+options:[
+"Read back level assignments and vectors only",
+"Read back route clearance and squawk",
+"Read back only if requested",
+"Read back the entire clearance as required"
+],
+correct:3
+},
+
+{
+question:"Which procedure do you follow if during an IFR flight in VMC you have two-way communication failure?",
+options:[
+"Continue flight maintaining VMC and land as soon as practicable",
+"Continue assigned route and approach at ETA",
+"Maintain level and route then land where VMC exists",
+"Return to departure aerodrome"
+],
+correct:0
+},
+
+{
+question:"Track separation between aircraft using the same NDB shall require aircraft to fly:",
+options:[
+"45° apart at 15 NM",
+"30° apart at 15 miles",
+"30° apart at 15 NM",
+"15° apart at 15 NM"
+],
+correct:2
+},
+
+{
+question:"Track separation between aircraft using the same FIX shall require aircraft to fly:",
+options:[
+"45° apart at 15 miles",
+"30° apart at 15 NM",
+"30° apart at 15 miles",
+"45° apart at 15 NM"
+],
+correct:3
+},
+
+{
+question:"If an ATC clearance is not suitable to the pilot in command:",
+options:[
+"The pilot should propose another clearance",
+"He may request and obtain an amended clearance",
+"ATC must accept the pilot request",
+"The pilot must accept the clearance"
+],
+correct:1
+},
+
+{
+question:"The 'VMC and own separation' ATC clearance is used when:",
+options:[
+"This procedure is not allowed",
+"Requested by the pilot, daylight only and authorized by the State",
+"Requested by the pilot during daylight",
+"Requested by the pilot and authorized by the State"
+],
+correct:1
+},
+
+{
+question:"Normally all turns requested by a radar controller have to be executed as:",
+options:[
+"The weather permits",
+"Standard rate turns unless otherwise instructed",
+"Pilot discretion",
+"Aircraft operations manual"
+],
+correct:1
+},
+
+{
+question:"What are the controlled IFR separation methods applied by ATC?",
+options:[
+"Vertical, horizontal and composite separation",
+"Vertical, horizontal and longitudinal separation",
+"Time separation and track separation",
+"Composite separation"
+],
+correct:0
+},
+
+{
+question:"The minimum sector altitude provides 300 metres obstacle clearance within:",
+options:[
+"15 NM",
+"20 NM",
+"30 NM",
+"25 NM"
+],
+correct:3
+},
+
+{
+question:"During a take-off into IMC conditions with low ceiling the pilot should contact departure control:",
+options:[
+"When advised by Tower",
+"Before entering cloud",
+"When established on first heading",
+"Immediately after takeoff"
+],
+correct:0
+},
+
+{
+question:"When a runway is 2000 metres in length and taxi holding positions have not been established, aircraft shall not be held closer than:",
+options:[
+"45 metres",
+"60 metres",
+"50 metres",
+"30 metres"
+],
+correct:2
+},
+
+{
+question:"Flight information service shall be provided to all aircraft which are:",
+options:[
+"Known to ATS units",
+"Known through a flight plan",
+"Provided with ATC service and otherwise known to ATS",
+"Provided with ATC service only"
+],
+correct:2
+},
+
+{
+question:"Alerting service shall be provided:",
+options:[
+"To all aircraft with flight plans",
+"To all controlled flights and aircraft known to ATS",
+"Only to aircraft receiving ATC service",
+"Only to aircraft under unlawful interference"
+],
+correct:1
+},
+
+{
+question:"Upon intercepting the assigned radial, the controller advises you to 'resume own navigation'. This means:",
+options:[
+"Still in radar contact but make reports",
+"Radar service terminated",
+"Contact centre at next reporting point",
+"You assume responsibility for your own navigation"
+],
+correct:3
+},
+
+{
+question:"Air Traffic Control Services do not prevent collisions with terrain:",
+options:[
+"Except when aircraft is IFR in IMC",
+"Correct, except when an IFR flight is vectored by radar",
+"They prevent collisions with terrain",
+"They do not prevent collisions with terrain"
+],
+correct:1
+},
+
+{
+question:"Which code shall be used on mode A to provide recognition of an emergency aircraft?",
+options:[
+"7000",
+"7700",
+"7500",
+"7600"
+],
+correct:1
+},
+
+{
+question:"Which body of ICAO finalises the SARPs for submission for adoption?",
+options:[
+"Regional Air Navigation Meeting",
+"Air Navigation Commission",
+"Assembly",
+"Council"
+],
+correct:1
+},
+
+{
+question:"In which chapter of the AIP can you find a list with location indicators?",
+options:[
+"AGA",
+"ENR",
+"AD",
+"GEN"
+],
+correct:3
+},
+
+{
+question:"During an IFR flight in VMC in controlled airspace you experience a two-way radio failure. You will:",
+options:[
+"Select A7600 and continue to destination",
+"Descend to filed level",
+"Land at nearest suitable aerodrome and inform ATC",
+"Land at nearest suitable aerodrome maintaining VMC and inform ATC"
+],
+correct:3
+},
+
+{
+question:"What does the abbreviation OIS mean?",
+options:[
+"Obstacle Identification Surface",
+"Obstacle In Surface",
+"Obstacle Identification Slope",
+"Obstruction In Surface"
+],
+correct:0
+},
+
+{
+question:"What does the abbreviation DER mean?",
+options:[
+"Departure End of Runway",
+"Distance End of Route",
+"Departure End of Route",
+"Distance End of Runway"
+],
+correct:0
+},
+{
+question:"When an aircraft is subjected to unlawful interference, the pilot-in-command shall indicate the situation by setting the transponder to:",
+options:[
+"7700",
+"7600",
+"7000",
+"7500"
+],
+correct:3
+},
+
+{
+question:"The color identification of the contents of droppable containers and packages containing survival equipment should take the form of coloured streamers according to the following code:",
+options:[
+"Red for medical supplies and first aid equipment",
+"Blue for blankets and protective clothing",
+"Black for food and water",
+"Yellow for miscellaneous equipment"
+],
+correct:0
+},
+
+{
+question:"The color identification of the contents of droppable containers and packages containing survival equipment should take the form of coloured streamers according to the following code:",
+options:[
+"Black for food and water",
+"Yellow for blankets and protective clothing",
+"Red for food and water",
+"Blue for medical supplies and first aid equipment"
+],
+correct:1
+},
+
+{
+question:"The color identification of the contents of droppable containers and packages containing survival equipment should take the form of coloured streamers according to the following code:",
+options:[
+"Red for miscellaneous equipment",
+"Blue for food and water",
+"Yellow for medical supplies and first aid equipment",
+"Black for food and water"
+],
+correct:1
+},
+
+{
+question:"The color identification of the contents of droppable containers and packages containing survival equipment should take the form of coloured streamers according to the following code:",
+options:[
+"Red for food and water",
+"Yellow for medical supplies and first aid equipment",
+"Black for miscellaneous equipment",
+"Blue for blankets and protective clothing"
+],
+correct:2
+},
+
+{
+question:"Within the Annex to the ICAO convention that specifies dimensions of aerodromes is a specific dimension given for the approach light system for CAT I ILS. What should be the length of this approach light system?",
+options:[
+"900 metres",
+"420 metres",
+"1000 metres",
+"1200 metres"
+],
+correct:0
+},
+
+{
+question:"One of the main objectives of ICAO is to:",
+options:[
+"Approve the ticket prices set by international airline companies",
+"Approve new international airlines with jet aircraft",
+"Approve new international airlines",
+"Develop principles and technique for international aviation"
+],
+correct:3
+},
+
+{
+question:"Change from IFR to VFR will always take place:",
+options:[
+"When the aircraft is leaving controlled airspace during VMC",
+"On the initiative of the aircraft commander",
+"At the clearance limit, irrespective of the weather conditions",
+"As instructed by an air traffic control unit"
+],
+correct:1
+},
+
+{
+question:"Which of the following is obligating for members of ICAO?",
+options:[
+"ICAO must be informed about changes in the national regulations",
+"ICAO must be informed about new flight crew licenses and any suspended validity of such licenses",
+"ICAO must be informed about differences from the standards in any of the Annexes to the convention",
+"ICAO shall approve the pricing of tickets on international airline connections"
+],
+correct:2
+},
+
+{
+question:"In the ILS-approach, the OCA is referenced to:",
+options:[
+"Aerodrome elevation",
+"Mean sea level",
+"Aerodrome reference point",
+"Relevant runway threshold"
+],
+correct:1
+},
+
+{
+question:"The abbreviation PAPI stands for:",
+options:[
+"Precision Approach Path Indicator",
+"Precision Approach Path Index",
+"Precision Approach Power Indicator",
+"Precision Approach Power Index"
+],
+correct:0
+},
+
+{
+question:"In the PAPI system the pilot during an approach will see the two units nearest the runway as red and the two units farthest from the runway as white when:",
+options:[
+"Only on the approach slope",
+"On or close to the approach slope",
+"Above the approach slope",
+"Below the approach slope"
+],
+correct:1
+},
+
+{
+question:"The PAPI shall consist of:",
+options:[
+"Two wing bars of 4 sharp transition multi-lamp or paired units equally spaced",
+"Two wing bars of 6 sharp transition multi-lamp or paired units equally spaced",
+"A wing bar of 2 sharp transition multi-lamp equally spaced",
+"A wing bar of 4 sharp transition multi-lamp or paired units equally spaced"
+],
+correct:3
+},
+
+{
+question:"In the VASIS, how many light units are in each wing bar?",
+options:[
+"2",
+"4",
+"5",
+"3"
+],
+correct:3
+},
+
+{
+question:"Track separation between aircraft using the same FIX shall be applied requiring the aircraft to fly:",
+options:[
+"At least 45° separated at a distance of 15 miles or more from the FIX",
+"At least 30° separated at a distance of 15 NM or more from the FIX",
+"At least 30° separated at a distance of 15 miles or more from the FIX",
+"At least 45° separated at a distance of 15 NM or more from the FIX"
+],
+correct:3
+},
+
+{
+question:"Track separation between aircraft using the same NDB shall be applied requiring the aircraft to fly:",
+options:[
+"At least 45° separated at a distance of 15 NM or more from the facility",
+"At least 30° separated at a distance of 15 miles or more from the facility",
+"At least 30° separated at a distance of 15 NM or more from the facility",
+"At least 15° separated at a distance of 15 NM or more from the facility"
+],
+correct:2
+},
+
+{
+question:"The minimum sector altitude provides 300 metres obstacle clearance within how many miles radius from the navigation facility upon which the instrument approach procedure is predicated:",
+options:[
+"15 NM (28 km)",
+"20 NM (37 km)",
+"30 NM (55 km)",
+"25 NM (46 km)"
+],
+correct:3
+},
+
+{
+question:"In Viet Nam the following types of radio aids to air navigation are available:",
+options:[
+"NDB, VOR, DME, ILS, LORAN",
+"NDB, VOR, DME, ILS, OMEGA",
+"NDB, VOR, DME, ILS",
+"NDB, VOR, DME, ILS, OMEGA, LORAN"
+],
+correct:2
+},
+
+{
+question:"Hệ thống ILS gồm:",
+options:[
+"Localizer (LLZ) chỉ khoảng cách, Glide Path (GP) chỉ hướng",
+"Localizer (LLZ) chỉ hướng, Glide Path (GP) chỉ tầm",
+"Localizer (LLZ) chỉ tầm, Glide Path (GP) chỉ hướng",
+"Localizer (LLZ) chỉ tầm, Glide Path (GP) chỉ khoảng cách"
+],
+correct:1
+},
+
+{
+question:"Đài dẫn đường DVOR/DME là:",
+options:[
+"DVOR chỉ hướng, DME chỉ tầm",
+"DVOR chỉ hướng, DME chỉ khoảng cách",
+"DVOR chỉ khoảng cách, DME chỉ hướng",
+"DVOR chỉ khoảng cách, DME chỉ tầm"
+],
+correct:1
+},
+
+{
+question:"NDB tại K1 giúp máy bay:",
+options:[
+"Xác định hướng tới điểm quy ước tiếp cận hạ cánh",
+"Xác định hướng tới điểm tiếp cận hạ cánh",
+"Xác định hướng tiếp cận hạ cánh",
+"Cả 1, 2, 3"
+],
+correct:0
+}
+];
+
+}
+
+}
+
+/* START */
+
+function startExam(){
+
+const name =
+document.getElementById("studentName").value.trim();
+
+if(!name){
+alert("Nhập tên thí sinh");
+return;
+}
+
+loadBank();
+
+if(questionBank.length < 50){
+alert("Cần ít nhất 50 câu hỏi trong ngân hàng đề.");
+return;
+}
+
+questions =
+[...questionBank]
+.sort(()=>Math.random()-0.5)
+.slice(0,50);
+
+answers = {};
+currentQuestion = 0;
+timer = 45 * 60;
+
+document.getElementById("studentDisplay").innerText = name;
+
+document.getElementById("loginScreen")
+.classList.add("hidden");
+
+document.getElementById("examScreen")
+.classList.remove("hidden");
+
+renderGrid();
+renderQuestion();
+
+clearInterval(window.examTimer);
+
+startTimer();
+
+}
+
+/* QUESTION */
+
+function renderQuestion(){
+
+let q = questions[currentQuestion];
+
+document.getElementById("questionNumber").innerText =
+`QUESTION ${currentQuestion+1}/${questions.length}`;
+
+document.getElementById("questionText").innerText =
+q.question;
+
+let html = "";
+
+q.options.forEach((opt,index)=>{
+
+html += `
+<div
+class="option ${answers[currentQuestion]===index ? 'selected':''}"
+onclick="selectOption(${index})">
+
+<b>${String.fromCharCode(65+index)}.</b>
+${opt}
+
+</div>
+`;
+
+});
+
+document.getElementById("optionsContainer").innerHTML = html;
+
+}
+
+/* SELECT */
+
+function selectOption(index){
+
+answers[currentQuestion] = index;
+
+renderQuestion();
+renderGrid();
+
+}
+
+/* GRID */
+
+function renderGrid(){
+
+let html = "";
+
+questions.forEach((q,index)=>{
+
+html += `
+<button
+class="qbtn
+${answers[index]!=null?'answered':''}
+${currentQuestion===index?'current':''}"
+onclick="jumpQuestion(${index})">
+
+${index+1}
+
+</button>
+`;
+
+});
+
+document.getElementById("questionGrid").innerHTML = html;
+
+}
+
+function jumpQuestion(index){
+
+currentQuestion = index;
+
+renderQuestion();
+renderGrid();
+
+}
+
+/* NAV */
+
+function nextQuestion(){
+
+if(currentQuestion < questions.length-1){
+currentQuestion++;
+renderQuestion();
+renderGrid();
+}
+
+}
+
+function prevQuestion(){
+
+if(currentQuestion > 0){
+currentQuestion--;
+renderQuestion();
+renderGrid();
+}
+
+}
+
+/* TIMER */
+
+function startTimer(){
+
+window.examTimer = setInterval(()=>{
+
+let m = Math.floor(timer/60);
+let s = timer%60;
+
+document.getElementById("timer").innerText =
+`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+
+timer--;
+
+if(timer < 0){
+
+clearInterval(window.examTimer);
+
+submitExam();
+
+}
+
+},1000);
+
+}
+
+/* SUBMIT */
+
+function openSubmitModal(){
+
+document.getElementById("submitModal").style.display="flex";
+
+}
+
+function closeSubmitModal(){
+
+document.getElementById("submitModal").style.display="none";
+
+}
+
+function submitExam(){
+
+closeSubmitModal();
+
+clearInterval(window.examTimer);
+
+let score = 0;
+let review = "";
+
+questions.forEach((q,index)=>{
+
+let correct = answers[index] === q.correct;
+
+if(correct) score++;
+
+review += `
+<div class="review-item">
+
+<h3>${index+1}. ${q.question}</h3>
+
+<p>
+Your answer:
+<span class="${correct?'correct':'wrong'}">
+${answers[index]!=null
+? q.options[answers[index]]
+: 'No Answer'}
+</span>
+</p>
+
+<p>
+Correct answer:
+<span class="correct">
+${q.options[q.correct]}
+</span>
+</p>
+
+</div>
+`;
+
+});
+
+document.getElementById("scoreText").innerText =
+`${score}/${questions.length}`;
+
+document.getElementById("reviewBox").innerHTML = review;
+
+saveHistory(score);
+
+loadHistory();
+
+document.getElementById("resultPage").style.display="block";
+
+document.getElementById("examScreen").classList.add("hidden");
+
+}
+
+/* HISTORY */
+
+function saveHistory(score){
+
+let history =
+JSON.parse(localStorage.getItem("history") || "[]");
+
+history.unshift({
+score:score,
+total:questions.length,
+time:new Date().toLocaleString()
+});
+
+localStorage.setItem("history",JSON.stringify(history));
+
+}
+
+function loadHistory(){
+
+let history =
+JSON.parse(localStorage.getItem("history") || "[]");
+
+let html = "";
+
+history.forEach(h=>{
+
+html += `
+<div class="review-item">
+<b>${h.score}/${h.total}</b><br>
+${h.time}
+</div>
+`;
+
+});
+
+document.getElementById("historyBox").innerHTML = html;
+
+}
+
+/* DEV */
+
+function openDev(){
+
+let pass = prompt("Nhập mật khẩu DEV");
+
+if(pass === "1507"){
+
+loadBank();
+
+document.getElementById("devScreen").style.display="block";
+
+}
+
+}
+
+function closeDev(){
+
+document.getElementById("devScreen").style.display="none";
+
+}
+
+/* SAVE QUESTIONS */
+
+function saveQuestions(){
+
+loadBank();
+
+let raw =
+document.getElementById("bulkInput").value.trim();
+
+if(!raw){
+alert("Không có dữ liệu");
+return;
+}
+
+let blocks = raw.split(/\n\s*\n/);
+
+let imported = [];
+
+blocks.forEach(block=>{
+
+let lines =
+block.split('\n')
+.map(x=>x.trim())
+.filter(x=>x);
+
+if(lines.length < 2) return;
+
+let question =
+lines[0].replace(/^\d+\)\s*/,'');
+
+let options = [];
+let correct = 0;
+
+lines.slice(1).forEach(line=>{
+
+let isCorrect = line.startsWith('*');
+
+line = line.replace('*','');
+line = line.replace(/^[A-D]\)\s*/,'');
+
+options.push(line);
+
+if(isCorrect){
+correct = options.length-1;
+}
+
+});
+
+if(options.length >= 3){
+
+imported.push({
+question,
+options,
+correct
+});
+
+}
+
+});
+
+questionBank.push(...imported);
+
+localStorage.setItem(
+"questionBank",
+JSON.stringify(questionBank)
+);
+
+alert(`Đã lưu ${imported.length} câu hỏi`);
+
+renderEditor();
+
+}
+
+/* EDITOR */
+
+function renderEditor(){
+
+loadBank();
+
+let html = "";
+
+questionBank.forEach((q,index)=>{
+
+html += `
+<div class="editor-item">
+
+<h3>Câu ${index+1}</h3>
+
+<textarea id="edit_${index}">${JSON.stringify(q,null,2)}</textarea>
+
+<div style="display:flex;gap:10px;flex-wrap:wrap;">
+
+<button
+class="small-btn green"
+onclick="updateQuestion(${index})">
+Lưu chỉnh sửa
+</button>
+
+<button
+class="small-btn red"
+onclick="deleteQuestion(${index})">
+Xóa
+</button>
+
+</div>
+
+</div>
+`;
+
+});
+
+document.getElementById("editorList").innerHTML = html;
+
+}
+
+function updateQuestion(index){
+
+try{
+
+let value =
+document.getElementById(`edit_${index}`).value;
+
+questionBank[index] = JSON.parse(value);
+
+localStorage.setItem(
+"questionBank",
+JSON.stringify(questionBank)
+);
+
+alert("Đã cập nhật");
+
+}catch{
+
+alert("Sai định dạng JSON");
+
+}
+
+}
+
+function deleteQuestion(index){
+
+if(confirm("Xóa câu hỏi này?")){
+
+questionBank.splice(index,1);
+
+localStorage.setItem(
+"questionBank",
+JSON.stringify(questionBank)
+);
+
+renderEditor();
+
+}
+
+}
+
+/* DROP */
+
+const dropZone =
+document.getElementById("dropZone");
+
+dropZone.addEventListener("dragover",(e)=>{
+e.preventDefault();
+});
+
+dropZone.addEventListener("drop",(e)=>{
+
+e.preventDefault();
+
+const file = e.dataTransfer.files[0];
+
+if(file){
+
+const reader = new FileReader();
+
+reader.onload = function(ev){
+
+document.getElementById("bulkInput").value =
+ev.target.result;
+
+};
+
+reader.readAsText(file);
+
+}
+
+});
+
+/* OTHER */
+
+function restartExam(){
+
+location.reload();
+
+}
+
+function goHome(){
+
+location.reload();
+
+}
+
+function toggleTheme(){
+
+document.body.classList.toggle("dark");
+
+}
+
+function scrollReview(){
+
+window.scrollTo({
+top:document.body.scrollHeight,
+behavior:'smooth'
+});
+
+}
+
+/* KEYBOARD */
+
+document.addEventListener("keydown",(e)=>{
+
+if(
+document.getElementById("examScreen")
+.classList.contains("hidden")
+) return;
+
+if(e.key === "ArrowRight"){
+nextQuestion();
+}
+
+if(e.key === "ArrowLeft"){
+prevQuestion();
+}
+
+if(e.key === "Enter"){
+
+enterPress++;
+
+setTimeout(()=>{
+enterPress = 0;
+},500);
+
+if(enterPress >= 2){
+openSubmitModal();
+}
+
+}
+
+});
+
+loadBank();
+
+</script>
+
 </body>
 </html>
